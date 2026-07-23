@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cq1worjg1atky"]
+
+[ext_resource type="PackedScene" uid="uid://ddh4e5n2ct56q" path="res://assets/table/tableUntitled.glb" id="1_semj8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fajfx"]
+size = Vector3(1.2080688, 0.7849121, 0.5874634)
+
+[node name="table" type="StaticBody3D" unique_id=511392909]
+
+[node name="tableUntitled" parent="." unique_id=1503094542 instance=ExtResource("1_semj8")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=271813215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.003326416, 0.36950684, -0.010101318)
+shape = SubResource("BoxShape3D_fajfx")

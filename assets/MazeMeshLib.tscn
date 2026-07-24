@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://bkoalqfvgjgdu"]
+
+[ext_resource type="Script" uid="uid://c20qg0geyg84l" path="res://scripts/maze_mesh_lib.gd" id="1_qvfcw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cvfqa"]
+size = Vector3(2, 0.2, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nurha"]
+size = Vector3(2, 0.2, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u8vqi"]
+size = Vector3(2, 3, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gd8f7"]
+size = Vector3(2, 3, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qvfcw"]
+size = Vector3(2, 3, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4iisp"]
+no_depth_test = true
+albedo_color = Color(0.6627451, 1, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_u8vqi"]
+material = SubResource("StandardMaterial3D_4iisp")
+size = Vector3(2, 3, 2)
+
+[node name="MazeMeshLib" type="Node3D" unique_id=747837484]
+script = ExtResource("1_qvfcw")
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=473563837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0989237, 1.4, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Floor" unique_id=79194090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3, 0)
+shape = SubResource("BoxShape3D_cvfqa")
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor" unique_id=908990811]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3, 0)
+mesh = SubResource("BoxMesh_nurha")
+
+[node name="Column" type="StaticBody3D" parent="." unique_id=980529798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.67154455, 0.75, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Column" unique_id=906211812]
+shape = SubResource("BoxShape3D_u8vqi")
+
+[node name="Mesh" type="MeshInstance3D" parent="Column" unique_id=572019819]
+mesh = SubResource("BoxMesh_gd8f7")
+
+[node name="BillboardColumn" type="StaticBody3D" parent="." unique_id=2077760073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8479888, 0.76309097, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="BillboardColumn" unique_id=1641279558]
+shape = SubResource("BoxShape3D_qvfcw")
+
+[node name="Mesh" type="MeshInstance3D" parent="BillboardColumn" unique_id=2003473691]
+mesh = SubResource("BoxMesh_u8vqi")

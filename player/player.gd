@@ -152,7 +152,10 @@ func interaction():
 		interact_label.visible = true
 		if Input.is_action_just_pressed("interact"):
 			var interacted_obj = interactable_raycast.get_collider()
-			interacted_obj.interact()
+			var returnal = interacted_obj.interact()
+			if returnal and returnal == "lantern":
+				interacted_obj.reparent(self, false)
+				
 	else:
 		if interact_label.visible == true:
 			interact_label.visible = false
@@ -163,7 +166,7 @@ func _on_sprint_timer_timeout() -> void:
 	#print("timer ended on cooldown for 5 sencondd")
 	
 
-
 func _on_cooldown_timer_timeout() -> void:
 	#print("cooldown over can sprint now")
 	can_sprint = true
+	

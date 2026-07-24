@@ -5,7 +5,7 @@
 [resource]
 render_priority = 0
 shader = ExtResource("1_ihgwa")
-shader_parameter/albedo_color = Color(1, 1, 0.19215687, 1)
+shader_parameter/albedo_color = Color(1, 1, 0.19215687, 0)
 shader_parameter/albedo_affect = 1.0
 shader_parameter/use_stepped = true
 shader_parameter/steps = 3.0

@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://dykbhrwoowb5l" path="res://assets/keycard/keycardUntitled_leather30_diffuse.jpg" id="12_6vm8x"]
 [ext_resource type="Texture2D" uid="uid://n1a7uayp8sh8" path="res://assets/keycard/keycardUntitled_leather30_roughness.png" id="13_yxb32"]
 [ext_resource type="Texture2D" uid="uid://cgcr3fd5y5lpx" path="res://assets/keycard/keycardUntitled_leather30_opengl_normal.jpg" id="14_0ehjg"]
+[ext_resource type="AudioStream" uid="uid://dvrksk8hwetw0" path="res://audio/item_pickup.mp3" id="15_ihmlt"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jwdtk"]
 size = Vector3(0.38037694, 0.032592773, 0.22497559)
@@ -645,3 +646,6 @@ mesh = SubResource("ArrayMesh_sxp1k")
 [node name="ELV_Barcode_001" type="MeshInstance3D" parent="keycardUntitled" unique_id=118894630]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01888631, -0.000405, 0.017)
 mesh = SubResource("ArrayMesh_ysp6x")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=958689024]
+stream = ExtResource("15_ihmlt")

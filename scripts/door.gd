@@ -1,7 +1,19 @@
-extends Node3D
+extends StaticBody3D
 
 var am_open = false
-@onready var door = $DoorAxis
+
+@onready var animation_player: AnimationPlayer = $"../../AnimationPlayer"
+@onready var interact_collision: CollisionShape3D = $CollisionShape3D2
+@onready var body_collision: CollisionShape3D = $"../../CollisionShape3D"
+@onready var open_audio: AudioStreamPlayer3D = $"../../open_audio"
+@onready var close_audio: AudioStreamPlayer3D = $"../../close_audio"
+
+
+func _ready() -> void:
+	animation_player.play("door_open")
+	animation_player.seek(0,true)
+	animation_player.stop()
+	
 
 func interact(): 
 	if not am_open:
@@ -11,12 +23,14 @@ func interact():
 	am_open = not am_open
 	
 func open_door():
-	var tween = get_tree().create_tween()
-	tween.tween_property(door, "rotation_degrees", Vector3(0, 90, 0), 1.0)
+	open_audio.play()
+	animation_player.play("door_open")
+	body_collision.disabled = true
 	
 func close_door():
-	var tween = get_tree().create_tween()
-	tween.tween_property(door, "rotation_degrees", Vector3(0, 0, 0), 1.0)
+	close_audio.play()
+	animation_player.play_backwards("door_open")
+	body_collision.disabled = false
 
 # interaction testing
 #func _on_body_input_event(_camera: Node, event: InputEvent, event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:

@@ -6,6 +6,7 @@ var maze_grid = []
 @onready var maze_grid_map = $GridMap
 var directions = [0,1,2,3]
 var item_spawn_locations = []
+var secondary_rand_positions = []
 @onready var table = $table2
 @onready var keycard = $key_card
 
@@ -14,17 +15,27 @@ var item_spawn_locations = []
 
 @onready var behind_player_audio = $player/AudioStreamPlayer3D
 @onready var general_audio = $AudioStreamPlayer
-var whisper_timer = 15
+var running = preload("res://audio/542064__alexmurphy53__running-on-concrete-indoors2.wav")
+var whisper_timer = 30
+
+var meshlib = load("res://assets/maze_mesh_lib.tres")
+var width = 11
+var height = 11
+var walls = [width + 1, height + 1, width + 1, height + 1]
+var bounds = Vector2i(width, height)
 
 func _process(delta):
 	table_hinter.rotation.y += delta
-	if Input.is_key_pressed(KEY_P):
-		initialize_floor()
 	whisper_timer -= delta
 	if whisper_timer <= 0:
-		whisper_timer = randi_range(15, 40)
+		whisper_timer = randi_range(30, 60)
 		behind_player_audio.play()
+		behind_player_audio.pitch_scale = randf_range(0.5, 2)
 	
+func _input(event):
+	if event is InputEventKey and not event.is_echo() and event.is_pressed() and event.keycode == KEY_P:
+		initialize_floor()
+			
 func generate_maze(width = 11, height = 11):
 	maze_grid.clear()
 	item_spawn_locations.clear()
@@ -44,8 +55,10 @@ func carve_maze(pos: Vector2i, bounds: Vector2i):
 	maze_grid[pos.y][pos.x] = 0
 	
 	if pos.y > bounds.y / 2:
-		if randf() > 0.7:
+		if randf() > 0.5:
 			item_spawn_locations.push_back(pos)
+	if randf() > 0.5:
+			secondary_rand_positions.push_back(pos)
 	
 	directions.shuffle()
 	var picked_dirs = directions
@@ -58,16 +71,14 @@ func carve_maze(pos: Vector2i, bounds: Vector2i):
 			
 			carve_maze(pos_in_direction, bounds)
 
-# pick a direction and translaze the Vector2i that way
+# pick a direction and translate the Vector2i that way
 func pick_direction(current_pos: Vector2i, direction: int, steps: int = 1):
 	var new_pos = Vector2i(current_pos.x, current_pos.y)
-	
 	match direction:
-		0: new_pos.y =- steps
+		0: new_pos.y -= steps
 		1: new_pos.x += steps
 		2: new_pos.y += steps
 		3: new_pos.x -= steps
-	
 	return new_pos
 
 # ensures the lookups don't throw and instead return -1
@@ -75,11 +86,13 @@ func safe_lookup(index: Vector2i, bounds: Vector2i):
 	if (index.x > bounds.x - 1 or index.x < 0): return -1
 	if (index.y > bounds.y - 1 or index.y < 0): return -1
 	return maze_grid[index.y][index.x]
-
-var meshlib = load("res://assets/maze_mesh_lib.tres")
-var width = 11
-var height = 11
-var walls = [width + 1, height + 1, width + 1, height + 1]
+	
+func look_around(pos: Vector2i):
+	return [safe_lookup(Vector2(pos.x, pos.y - 1), bounds),
+	safe_lookup(Vector2(pos.x + 1, pos.y), bounds),
+	safe_lookup(Vector2(pos.x, pos.y + 1), bounds),
+	safe_lookup(Vector2(pos.x - 1, pos.y), bounds),
+	]
 
 func spawn_items(offset):
 	# From the possible locations we pick one
@@ -93,7 +106,14 @@ func spawn_items(offset):
 	
 	item_spawn_locations.shuffle()
 	var elev_loc = item_spawn_locations.pop_back()
-	elevator_exit.global_position = Vector3((elev_loc.x - offset) * 2 + 1, elevator_exit.global_position.y, elev_loc.y * 2 + 1)
+	var surroundings = look_around(elev_loc)
+	for i in surroundings.size():
+		if surroundings[i] != 1: continue
+		elev_loc = pick_direction(elev_loc, i, 1)
+		maze_grid_map.set_cell_item(Vector3i(elev_loc.x - offset, 0, elev_loc.y), 0)
+		elevator_exit.global_rotation_degrees = Vector3(0, -90 * i, 0)
+		elevator_exit.global_position = Vector3((elev_loc.x - offset) * 2 + 1, elevator_exit.global_position.y, elev_loc.y * 2 + 1)
+		break
 	
 
 func spawn_entities(offset):
@@ -120,26 +140,42 @@ func spawn_entities(offset):
 		pass
 
 	ok_list.shuffle()
-	for i in clamp(7, 0, ok_list.size()):
-		var elem = ok_list[i]
+	secondary_rand_positions.shuffle()
+	for i in clamp(5, 0, secondary_rand_positions.size()):
+		var elem = secondary_rand_positions[i]
+		#maze_grid_map.set_cell_item(Vector3i(elem.x - offset, 0, elem.y), 2)
 		var area3d = Area3D.new()
-		area3d.body_entered.connect(_on_body_enter_area3d.bind())
-		
+		var col_shape = CollisionShape3D.new()
+		col_shape.shape = BoxShape3D.new()
+		col_shape.shape.size.y = 2
+		area3d.add_child(col_shape)
+		add_child(area3d)
+		area3d.body_entered.connect(_on_body_enter_area3d.bind(area3d))
+		area3d.global_position = Vector3((elem.x - offset) * 2 + 1, 0, elem.y * 2 + 1)
 	pass
 
-func _on_body_enter_area3d(body: Node3D):
+func _on_body_enter_area3d(body: Node3D, myself: Area3D):
 	if body != player: return
+	myself.queue_free()
 	print("trickery time")
-	
+	general_audio.stream = running
+	general_audio.play()
 	pass
 
 func initialize_floor():
+	table_hinter.hide()
+	player.global_position = Vector3(0,0,-3)
+	elevator_exit.global_rotation_degrees = Vector3(0, 0, 0)
 	var offset = round(width / 2.0)
 	
 	generate_maze(width, height)
+	if item_spawn_locations.size() < 2:
+		generate_maze(width, height)
 	for x in width:
 		for y in height:
 			maze_grid_map.set_cell_item(Vector3i(x - offset, 0, y), maze_grid[y][x])
+			maze_grid_map.set_cell_item(Vector3i(x - offset, 1, y), 0)
+			
 			
 	var pos = Vector2i(-1 - offset, -1)
 	var along_x = true
@@ -166,8 +202,6 @@ var true_visible_raycast = RayCast3D.new()
 func _ready():
 	add_child(true_visible_raycast)
 	initialize_floor()
-	#$player.hide()
-	#$Camera3D.current = true
 	
 
 # lurking in the shadows
@@ -194,4 +228,9 @@ func _on_visible_on_screen_enabler_3d_screen_entered() -> void:
 
 func _on_key_card_tree_exited() -> void:
 	table_hinter.global_position = Vector3(elevator_exit.global_position.x, table_hinter.global_position.y, elevator_exit.global_position.z)
+	pass # Replace with function body.
+
+
+func _on_timer_timeout() -> void:
+	table_hinter.show()
 	pass # Replace with function body.

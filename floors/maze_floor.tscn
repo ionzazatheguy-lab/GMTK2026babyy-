@@ -10,12 +10,11 @@
 [ext_resource type="PackedScene" uid="uid://1jv1fn6ocqrb" path="res://assets/scenes/key_card.tscn" id="8_88jka"]
 [ext_resource type="PackedScene" uid="uid://x1vcv1fng7g" path="res://assets/scenes/elevator_exit.tscn" id="9_n6pxv"]
 [ext_resource type="AudioStream" uid="uid://d0ok0sujvo8vj" path="res://audio/543618__hydranos__i-can-see-you.wav" id="10_23vgi"]
-[ext_resource type="Script" uid="uid://c3ukvex3bjitt" path="res://dummy/dummy_cam.gd" id="10_n6pxv"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0u84e"]
-sky_top_color = Color(1, 1, 1, 1)
+sky_top_color = Color(0, 0, 0, 1)
 sky_horizon_color = Color(0, 0, 0, 1)
-ground_bottom_color = Color(0.14406255, 0.14406255, 0.14406255, 1)
+ground_bottom_color = Color(0.029506557, 0.029506557, 0.029506557, 1)
 ground_horizon_color = Color(0, 0, 0, 1)
 sun_angle_max = 360.0
 
@@ -47,9 +46,9 @@ script = ExtResource("1_n5gac")
 mesh_library = ExtResource("2_ttfbd")
 cell_size = Vector3(2, 3, 2)
 data = {
-"cells": PackedInt32Array(0, 65535, 0, 1, 65535, 1, 65534, 65535, 1, 65535, 65535, 0, 0, 65534, 0, 65535, 65534, 0, 1, 65534, 1, 1, 65533, 1, 0, 65533, 1, 65535, 65533, 1, 65534, 65534, 131073, 65534, 65533, 131073, 65530, 65531, 0, 65531, 65531, 0, 65529, 65529, 1, 65531, 65529, 1, 65531, 65530, 1, 65529, 65530, 1, 65530, 65529, 0, 65530, 65530, 0, -1, 65530, 1310720, -1, 65529, 1310720)
+"cells": PackedInt32Array(0, 65535, 0, 1, 65535, 1, 65534, 65535, 1, 65535, 65535, 0, 0, 65534, 0, 65535, 65534, 0, 1, 65534, 1, 1, 65533, 1, 0, 65533, 1, 65535, 65533, 1, 65534, 65534, 131073, 65534, 65533, 131073, 65530, 65531, 0, 65531, 65531, 0, 65529, 65529, 1, 65531, 65529, 1, 65531, 65530, 1, 65529, 65530, 1, 65530, 65529, 0, 65530, 65530, 0, -1, 65530, 1310720, -1, 65529, 1310720, 262143, 1, 1310720, 65537, 65535, 1441792, 65537, 65534, 1441792, 65536, 65534, 1441792, 65536, 65535, 1441792, 131071, 65534, 1441792, 131071, 65535, 1441792, 131070, 65534, 1441792, 131070, 65535, 1441792)
 }
-metadata/_editor_floor_ = Vector3(0, -1, 0)
+metadata/_editor_floor_ = Vector3(0, 1, 0)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=782488346]
 environment = SubResource("Environment_gyykb")
@@ -62,7 +61,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.20469818, -0.68339896)
 
 [node name="Lanternn" parent="." unique_id=552295388 instance=ExtResource("6_884qs")]
 transform = Transform3D(-2, 0, -1.7484555e-07, 0, 2, 0, 1.7484555e-07, 0, -2, 0.024911314, 0.93635225, -0.6643139)
-default_fuel = 1
+default_fuel = 30
 
 [node name="test" type="Node3D" parent="." unique_id=352411190]
 script = ExtResource("7_uhgjm")
@@ -79,17 +78,23 @@ mesh = SubResource("PlaneMesh_cvfqa")
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -1.1766223, 0.6112441, -11.374058)
 
 [node name="table2" parent="." unique_id=40418350 instance=ExtResource("5_884qs")]
-transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -1.1847088, 0.00095534325, -11.382251)
+transform = Transform3D(0.4013979, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -1.1847088, 0.00095534325, -11.382251)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="table2" unique_id=480902706]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0034227371, 1.8204396, 0)
+transform = Transform3D(2.0375268, 0, 0, 0, 0.9999998, 0, 0, 0, 0.9999998, -0.0034227371, 1.8204395, 0)
+visible = false
 mesh = SubResource("BoxMesh_cvfqa")
 
+[node name="Timer" type="Timer" parent="table2" unique_id=1536766716]
+wait_time = 40.0
+one_shot = true
+autostart = true
+
 [node name="elevator_exit" parent="." unique_id=1390521529 instance=ExtResource("9_n6pxv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9520862, -0.017426074, -12.024296)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99932194, -0.017426074, -13.784328)
 
 [node name="player" parent="." unique_id=7932435 instance=ExtResource("4_0u84e")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.0693692, 0.2945168, -2.8390055)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -3)
 current_speed = 10.0
 
 [node name="playerlight" type="OmniLight3D" parent="player" unique_id=1129597334]
@@ -100,13 +105,11 @@ omni_attenuation = 3.105
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="player" unique_id=987779799]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1341527, 1.1191111)
 stream = ExtResource("10_23vgi")
-volume_db = -2.0
+volume_db = -4.0
 pitch_scale = 0.7
-
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1858730612]
-script = ExtResource("10_n6pxv")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1721951387]
 
 [connection signal="screen_entered" from="test/VisibleOnScreenEnabler3D" to="." method="_on_visible_on_screen_enabler_3d_screen_entered"]
 [connection signal="tree_exited" from="key_card" to="." method="_on_key_card_tree_exited"]
+[connection signal="timeout" from="table2/Timer" to="." method="_on_timer_timeout"]

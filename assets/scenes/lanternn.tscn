@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://lavpuqj7cal0" path="res://assets/lantern/Lanternn.glb" id="1_ayj5m"]
 [ext_resource type="Script" uid="uid://dwmh6k1sbo1wr" path="res://scripts/lanternn.gd" id="2_uskph"]
 [ext_resource type="FontFile" uid="uid://d0o8gyni1jl1b" path="res://assets/fonts/DSEG7ClassicMini-Bold.ttf" id="3_np533"]
+[ext_resource type="AudioStream" uid="uid://b4um3t7mcssmt" path="res://audio/556991__ycbcr__tabletop-clock-ticking-speed-ramp-down-followup2.wav" id="4_lrpfb"]
+[ext_resource type="AudioStream" uid="uid://cpnk4d64owfob" path="res://audio/482993__v-ktor__large-explosion-1.wav" id="5_bn3v1"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nurha"]
 size = Vector3(0.2, 0.3, 0.2)
@@ -18,7 +20,7 @@ script = ExtResource("2_uskph")
 
 [node name="Lanternn" parent="." unique_id=1943039084 instance=ExtResource("1_ayj5m")]
 
-[node name="Lanternnn" parent="Lanternn" index="0" unique_id=632968370]
+[node name="Lanternnn" parent="Lanternn" index="0" unique_id=1300094341]
 transform = Transform3D(0.8784843, 0, 0, 0, 0.81896836, 0, 0, 0, 1, 0, 0.051771715, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1086056366]
@@ -54,5 +56,12 @@ text = "L"
 label_settings = SubResource("LabelSettings_884qs")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="TickingAudio" type="AudioStreamPlayer" parent="." unique_id=1802582600]
+stream = ExtResource("4_lrpfb")
+
+[node name="ExplosionAudio" type="AudioStreamPlayer" parent="." unique_id=2041717148]
+stream = ExtResource("5_bn3v1")
+volume_db = -5.0
 
 [editable path="Lanternn"]

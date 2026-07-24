@@ -1,4 +1,9 @@
 [gd_resource type="LabelSettings" format=3 uid="uid://1rm31awo16ct"]
 
+[sub_resource type="SystemFont" id="SystemFont_f2xsc"]
+font_names = PackedStringArray("Verdana")
+
 [resource]
-font_size = 128
+line_spacing = 1.0
+font = SubResource("SystemFont_f2xsc")
+font_size = 130

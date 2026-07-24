@@ -2,10 +2,10 @@ extends Control
 
 @onready var background = $Background
 
-func fade_in():
+func fade_in(with_color = Color(0,0,0,1)):
 	self.show()
 	var tween = self.create_tween()
-	tween.tween_property(background, "color", Color(0,0,0,1), 1.0)
+	tween.tween_property(background, "color", with_color, 1.0)
 
 	
 func fade_out():

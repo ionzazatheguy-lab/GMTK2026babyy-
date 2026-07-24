@@ -8,6 +8,9 @@ var remaining_fuel_time = 33
 var is_lit = false
 @onready var counter = $Label3D 
 @onready var keybind_tip = $KeybindTip
+@onready var ticking = $TickingAudio
+@onready var explosion = $ExplosionAudio
+
 var fuel_consumed = false
 
 func _ready() -> void:
@@ -43,6 +46,7 @@ func _process(delta: float) -> void:
 			inner_light.omni_range = 0
 			inner_light.light_energy = 0
 			inner_light.show()
+			if not ticking.playing: ticking.play(1)
 			await get_tree().create_timer(5).timeout
 			fuel_consumed = true
 	elif fuel_consumed:
@@ -53,9 +57,10 @@ func _process(delta: float) -> void:
 		if remaining_fuel_time <= -80:
 			player.global_position.y -= 0.2
 		if remaining_fuel_time <= -90:
-			LoadingScreen.fade_in()
+			ticking.stop()
+			if not explosion.playing: explosion.play()
+			LoadingScreen.fade_in(Color(1,1,1,1))
 			await get_tree().create_timer(3).timeout
-			
 			get_tree().reload_current_scene()
 
 func _physics_process(delta: float) -> void:

@@ -4279,7 +4279,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.437, -1.5799999)
 mesh = SubResource("ArrayMesh_41hp7")
 
 [node name="Cube_021" type="MeshInstance3D" parent="Elevator" unique_id=1307126637]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.23397851, 1.072, 0.07269753)
+transform = Transform3D(1.0744174, 0, 0, 0, 1.0470915, 0, 0, 0, 1, -0.23397851, 1.072, 0.07269753)
 mesh = SubResource("ArrayMesh_r5two")
 
 [node name="Cube_024" type="MeshInstance3D" parent="Elevator" unique_id=623771355]
@@ -4287,7 +4287,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.019778745, 0.014401871, 0)
 mesh = SubResource("ArrayMesh_5r3jq")
 
 [node name="Cube_022" type="MeshInstance3D" parent="Elevator" unique_id=1351234864]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.23503578, 1.072, 0.07269753)
+transform = Transform3D(1.0744174, 0, 0, 0, 1.0470915, 0, 0, 0, 1, 0.23503578, 1.072, 0.07269753)
 mesh = SubResource("ArrayMesh_kv4uc")
 
 [node name="Cube_025" type="MeshInstance3D" parent="Elevator" unique_id=1169028375]
@@ -4576,7 +4576,7 @@ wait_time = 10.0
 one_shot = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=566764087]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.08210796, 1.2655513, 0.4733214)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.08210796, 1.2655513, 0.50167084)
 material_override = SubResource("StandardMaterial3D_6m56x")
 mesh = SubResource("BoxMesh_dfwoe")
 

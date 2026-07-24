@@ -20,6 +20,7 @@ func _ready():
 	
 	animation_player.seek(0,true)
 	animation_player.stop()
+	mesh_instance_3d.queue_free()
 	LoadingScreen.fade_out.bind().call_deferred()
 
 func interact():
@@ -34,9 +35,8 @@ func _on_timer_timeout() -> void:
 
 
 func _on_camera_shake_timer_timeout() -> void:
-	player.shake_camera(1)
+	if player: player.shake_camera(1)
 	animation_player.play("open_door")
-	mesh_instance_3d.queue_free()
 	audio_stream_player.play()
 	timer.start()
 		

@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://b28kcyfa5l30t"]
+
+[ext_resource type="Script" uid="uid://2brqhsydqcg8" path="res://scripts/maze_floor.gd" id="1_n5gac"]
+[ext_resource type="MeshLibrary" uid="uid://2c404akjva7x" path="res://assets/maze_mesh_lib.tres" id="2_ttfbd"]
+[ext_resource type="PackedScene" uid="uid://dxfo28fjem5j3" path="res://assets/scenes/elevator.tscn" id="3_gyykb"]
+[ext_resource type="PackedScene" uid="uid://cwail4sx638mt" path="res://player/player.tscn" id="4_0u84e"]
+[ext_resource type="PackedScene" uid="uid://cq1worjg1atky" path="res://assets/scenes/table.tscn" id="5_884qs"]
+[ext_resource type="PackedScene" uid="uid://cnpn1pgn8ou3t" path="res://assets/scenes/lanternn.tscn" id="6_884qs"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0u84e"]
+sky_top_color = Color(0, 0, 0, 1)
+sky_horizon_color = Color(0, 0, 0, 1)
+ground_bottom_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0, 0, 0, 1)
+sun_angle_max = 360.0
+
+[sub_resource type="Sky" id="Sky_gyykb"]
+sky_material = SubResource("ProceduralSkyMaterial_0u84e")
+
+[sub_resource type="Environment" id="Environment_gyykb"]
+background_mode = 2
+sky = SubResource("Sky_gyykb")
+
+[node name="MazeFloor" type="Node3D" unique_id=798326346]
+script = ExtResource("1_n5gac")
+
+[node name="GridMap" type="GridMap" parent="." unique_id=1062728638]
+mesh_library = ExtResource("2_ttfbd")
+cell_size = Vector3(2, 3, 2)
+data = {
+"cells": PackedInt32Array(0, 65535, 0, 1, 65535, 1, 65534, 65535, 1, 65535, 65535, 0, 0, 65534, 0, 65535, 65534, 0, 1, 65534, 1, 1, 65533, 1, 0, 65533, 1, 65535, 65533, 1, 65534, 65534, 131073, 65534, 65533, 131073)
+}
+metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=782488346]
+environment = SubResource("Environment_gyykb")
+
+[node name="elevator" parent="." unique_id=196052050 instance=ExtResource("3_gyykb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18885112, -2.1903014)
+
+[node name="player" parent="." unique_id=7932435 instance=ExtResource("4_0u84e")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.34217072, -2.7944984)
+current_speed = 2.5
+
+[node name="table" parent="." unique_id=511392909 instance=ExtResource("5_884qs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.20469818, -0.68339896)
+
+[node name="Lanternn" parent="." unique_id=552295388 instance=ExtResource("6_884qs")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.024911314, 0.93635225, -0.6643139)
+remaining_fuel_time = 10

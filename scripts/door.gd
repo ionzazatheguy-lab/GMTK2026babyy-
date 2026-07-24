@@ -1,5 +1,6 @@
 extends StaticBody3D
 
+@export var key_name = ""
 var am_open = false
 
 @onready var animation_player: AnimationPlayer = $"../../AnimationPlayer"
@@ -13,16 +14,32 @@ func _ready() -> void:
 	animation_player.play("door_open")
 	animation_player.seek(0,true)
 	animation_player.stop()
+	animation_player.play("key_putin")
+	animation_player.seek(0,true)
+	animation_player.stop()
 	
 
 func interact(): 
-	if not am_open:
-		open_door()
+	if key_name == "":
+		if not am_open:
+			open_door()
+		else:
+			close_door()
+		am_open = not am_open
 	else:
-		close_door()
-	am_open = not am_open
+		for i in GameState.keys:
+			if i == key_name:
+				if not am_open:
+					open_door()
+				else:
+					close_door()
+				am_open = not am_open
+				
 	
 func open_door():
+	if key_name != "":
+		animation_player.play("key_putin")
+		await animation_player.animation_finished
 	open_audio.play()
 	animation_player.play("door_open")
 	body_collision.disabled = true

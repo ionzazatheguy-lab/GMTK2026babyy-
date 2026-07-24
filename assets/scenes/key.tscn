@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://c26hh2svmsd3o"]
+
+[ext_resource type="Script" uid="uid://u7cj42jp60mj" path="res://scripts/key.gd" id="1_nd7hg"]
+[ext_resource type="AudioStream" uid="uid://dvrksk8hwetw0" path="res://audio/item_pickup.mp3" id="2_eqs4p"]
+[ext_resource type="PackedScene" uid="uid://b63lu4u0xfyxb" path="res://assets/key/key_model.glb" id="3_frhpv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fajfx"]
+size = Vector3(0.07281494, 0.1081543, 0.45025635)
+
+[node name="key" type="StaticBody3D" unique_id=739657317]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_nd7hg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1512365135]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0066833496, 0.02746582, 0.17636108)
+shape = SubResource("BoxShape3D_fajfx")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=460050121]
+stream = ExtResource("2_eqs4p")
+volume_db = -5.0
+
+[node name="key_model" parent="." unique_id=47021679 instance=ExtResource("3_frhpv")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+
+[node name="Key" parent="key_model" index="0" unique_id=1255212898]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[editable path="key_model"]

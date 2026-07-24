@@ -36,9 +36,16 @@ var was_on_floor := false
 @export var normal_jump = 7
 @export var sprint_jumping = 8.5
 
+var shake_trauma: float = 0.0
+var cam_rest_pos: Vector3
+var cam_rest_rot: Vector3
+var shake_active: bool = false
+
 func _ready():
 	rotation.y = GameState.player_rotation_y
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	cam_rest_pos = camera_3d.position
+	cam_rest_rot = camera_3d.rotation
 	#if interact_label.visible == true:
 		#interact_label.visible =  false
 		
@@ -178,4 +185,27 @@ func _on_sprint_timer_timeout() -> void:
 func _on_cooldown_timer_timeout() -> void:
 	#print("cooldown over can sprint now")
 	can_sprint = true
-	
+
+func shake_camera(amount: float, decay: float = 6.0, max_offset: Vector3 = Vector3(0.03, 0.08, 0.0), max_rot: float = 0.04) -> void:
+	shake_trauma = min(shake_trauma + amount, 1.0)
+	if shake_active:
+		return  # already shaking, just topped up trauma above
+
+	shake_active = true
+	while shake_trauma > 0.0:
+		var delta := get_process_delta_time()
+		shake_trauma = max(shake_trauma - decay * delta, 0.0)
+		var t := shake_trauma * shake_trauma  # squared falloff = punchy jolt, smooth tail
+
+		camera_3d.position = cam_rest_pos + Vector3(
+			randf_range(-1.0, 1.0) * max_offset.x,
+			randf_range(-1.0, 1.0) * max_offset.y,
+			0.0
+		) * t
+		camera_3d.rotation = cam_rest_rot + Vector3(0.0, 0.0, randf_range(-1.0, 1.0) * max_rot) * t
+
+		await get_tree().process_frame
+
+	camera_3d.position = cam_rest_pos
+	camera_3d.rotation = cam_rest_rot
+	shake_active = false

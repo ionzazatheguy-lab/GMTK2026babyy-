@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://kjogcbmeoyna"]
+
+[ext_resource type="Script" uid="uid://dbbpo8lymdegp" path="res://scripts/loading_screen.gd" id="1_g4hoy"]
+
+[node name="LoadingScreen" type="Control" unique_id=889648889]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_g4hoy")
+
+[node name="Background" type="ColorRect" parent="." unique_id=2089120710]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0)

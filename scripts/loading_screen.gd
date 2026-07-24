@@ -1,0 +1,14 @@
+extends Control
+
+@onready var background = $Background
+
+func fade_in():
+	self.show()
+	var tween = self.create_tween()
+	tween.tween_property(background, "color", Color(0,0,0,1), 1.0)
+
+	
+func fade_out():
+	self.create_tween().tween_property(background, "color", Color(0,0,0,0), 1.0)
+	await get_tree().create_timer(1).timeout
+	self.hide()

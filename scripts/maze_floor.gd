@@ -6,11 +6,28 @@ var maze_grid = []
 @onready var maze_grid_map = $GridMap
 var directions = [0,1,2,3]
 var item_spawn_locations = []
-var table_scene = preload("res://assets/scenes/table.tscn")
-var keycard_scene = preload("res://assets/scenes/key_card.tscn")
+@onready var table = $table2
+@onready var keycard = $key_card
 
+@onready var table_hinter = $table2/MeshInstance3D
+@onready var elevator_exit = $elevator_exit
+
+@onready var behind_player_audio = $player/AudioStreamPlayer3D
+@onready var general_audio = $AudioStreamPlayer
+var whisper_timer = 15
+
+func _process(delta):
+	table_hinter.rotation.y += delta
+	if Input.is_key_pressed(KEY_P):
+		initialize_floor()
+	whisper_timer -= delta
+	if whisper_timer <= 0:
+		whisper_timer = randi_range(15, 40)
+		behind_player_audio.play()
+	
 func generate_maze(width = 11, height = 11):
 	maze_grid.clear()
+	item_spawn_locations.clear()
 	var center = Vector2i(round(width / 2.0), round(height / 2.0))
 	
 	for y in height:
@@ -60,17 +77,62 @@ func safe_lookup(index: Vector2i, bounds: Vector2i):
 	return maze_grid[index.y][index.x]
 
 var meshlib = load("res://assets/maze_mesh_lib.tres")
-var width = 21
-var height = 21
+var width = 11
+var height = 11
 var walls = [width + 1, height + 1, width + 1, height + 1]
 
 func spawn_items(offset):
 	# From the possible locations we pick one
-	var spawn_at = item_spawn_locations.pick_random()
-	#var table = table_scene.instantiate()
-
-	maze_grid_map.set_cell_item(Vector3i(spawn_at.x - offset, 0, spawn_at.y), 2)
+	item_spawn_locations.shuffle()
+	var table_loc = item_spawn_locations.pop_front()
+	table.global_position = Vector3((table_loc.x - offset) * 2 + 1, table.global_position.y, table_loc.y * 2 + 1)
+	keycard.global_position = Vector3((table_loc.x - offset) * 2 + 1, keycard.global_position.y, table_loc.y * 2 + 1)
 	
+	if maze_grid_map.get_cell_item(Vector3i(table_loc.x - offset, 0, table_loc.y)):
+		print("Impossible solution generated?")
+	
+	item_spawn_locations.shuffle()
+	var elev_loc = item_spawn_locations.pop_back()
+	elevator_exit.global_position = Vector3((elev_loc.x - offset) * 2 + 1, elevator_exit.global_position.y, elev_loc.y * 2 + 1)
+	
+
+func spawn_entities(offset):
+	var bounds = Vector2i(width, height)
+	var ok_list = []
+	# look at the rows and identify (1-2-1) formations, where shadows could spawn
+	for y in range(0, height):
+		var row = maze_grid[y]
+		var frame_start = 0
+		var frame_end = 2
+		while frame_end < width:
+			var arr = [safe_lookup(Vector2i(frame_start + 1, y - 1), bounds),
+			maze_grid[y][frame_start],
+			maze_grid[y][frame_start + 1],
+			maze_grid[y][frame_end]]
+
+			var ok = arr.all(func(val): return val == 0)
+
+			if ok:
+				ok_list.push_back(Vector2i(frame_start + 1, y))
+				break
+			frame_start += 1
+			frame_end += 1
+		pass
+
+	ok_list.shuffle()
+	for i in clamp(7, 0, ok_list.size()):
+		var elem = ok_list[i]
+		var area3d = Area3D.new()
+		area3d.body_entered.connect(_on_body_enter_area3d.bind())
+		
+	pass
+
+func _on_body_enter_area3d(body: Node3D):
+	if body != player: return
+	print("trickery time")
+	
+	pass
+
 func initialize_floor():
 	var offset = round(width / 2.0)
 	
@@ -94,6 +156,42 @@ func initialize_floor():
 	maze_grid_map.set_cell_item(Vector3i(-1, 0, -1), 0)
 	
 	spawn_items(offset)
+	spawn_entities(offset)
 	
+@onready var player = $player
+@onready var notifier = $test/VisibleOnScreenEnabler3D
+@onready var shadow = $test/shadow
+var true_visible_raycast = RayCast3D.new()
+
 func _ready():
+	add_child(true_visible_raycast)
 	initialize_floor()
+	#$player.hide()
+	#$Camera3D.current = true
+	
+
+# lurking in the shadows
+func _on_visible_on_screen_enabler_3d_screen_entered() -> void:
+	true_visible_raycast.global_position = notifier.global_position
+	true_visible_raycast.target_position = true_visible_raycast.to_local(player.global_position)
+	true_visible_raycast.force_raycast_update()
+	
+	if true_visible_raycast.is_colliding():
+		var collider = true_visible_raycast.get_collider()
+		if collider == player:
+			var normalized = (player.global_position - shadow.global_position).normalized()
+			print(player.global_position)
+			print(shadow.global_position)
+			print(normalized)
+			if normalized.x > normalized.z: normalized = Vector3(1,0,0)
+			elif normalized.z > normalized.x: normalized = Vector3(0,0,1)
+
+			var pos = Vector3(shadow.global_position.x, shadow.global_position.y, shadow.global_position.z)
+			shadow.create_tween().tween_property(shadow, "global_position", Vector3(pos + normalized * -8), 1.0)
+			await get_tree().create_timer(1.0).timeout
+			shadow.global_position = pos
+
+
+func _on_key_card_tree_exited() -> void:
+	table_hinter.global_position = Vector3(elevator_exit.global_position.x, table_hinter.global_position.y, elevator_exit.global_position.z)
+	pass # Replace with function body.

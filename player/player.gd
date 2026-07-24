@@ -166,6 +166,7 @@ func interaction():
 				interacted_obj.reparent(hold_point, false)
 				interacted_obj.position = Vector3.ZERO
 				interacted_obj.rotation = Vector3.ZERO
+				
 	else:
 		interact_label.visible = false
 

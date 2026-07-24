@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://bql17wrc1evpd"]
+
+[ext_resource type="PackedScene" uid="uid://dxfo28fjem5j3" path="res://assets/scenes/elevator.tscn" id="1_uu6ob"]
+[ext_resource type="Script" uid="uid://crsarkbvf7xvm" path="res://scripts/main_menu.gd" id="1_v1ppo"]
+[ext_resource type="AudioStream" uid="uid://cdl3qj3ulybx4" path="res://audio/Elevator Normal.mp3" id="3_obrqb"]
+[ext_resource type="LabelSettings" uid="uid://1rm31awo16ct" path="res://assets/fonts/title_label_settings.tres" id="4_57ux2"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xmmar"]
+sky_top_color = Color(0, 0, 0, 1)
+sky_horizon_color = Color(0.2755899, 0.28154263, 0.29346034, 1)
+sky_curve = 0.06529136
+ground_bottom_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0.2734097, 0.280078, 0.29008004, 1)
+ground_curve = 0.12996042
+
+[sub_resource type="Sky" id="Sky_obrqb"]
+sky_material = SubResource("ProceduralSkyMaterial_xmmar")
+
+[sub_resource type="Environment" id="Environment_cvfqa"]
+background_mode = 2
+sky = SubResource("Sky_obrqb")
+
+[node name="MainMenu" type="Node3D" unique_id=1914803323]
+script = ExtResource("1_v1ppo")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=582912301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 6.2)
+
+[node name="elevator" parent="." unique_id=196052050 instance=ExtResource("1_uu6ob")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.540063)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1113097167]
+environment = SubResource("Environment_cvfqa")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1994159311]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4178481, -5.371418)
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=92515012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.951561, -5.292994)
+stream = ExtResource("3_obrqb")
+autoplay = true
+parameters/looping = true
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=288978018]
+transform = Transform3D(0.67099196, 0, -0.7414646, 0, 1, 0, 0.7414646, 0, 0.67099196, -2.2986503, 0.9094596, -2.5519629)
+light_energy = 16.0
+spot_range = 4.701
+spot_angle = 40.6
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="." unique_id=1330836916]
+transform = Transform3D(0.6147937, 0, 0.788688, 0, 1, 0, -0.788688, 0, 0.6147937, 2.1370034, 0.9094596, -2.5519629)
+light_energy = 16.0
+spot_range = 4.701
+spot_angle = 40.6
+
+[node name="UI" type="Control" parent="." unique_id=1121060448]
+z_index = -1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="UI" unique_id=1472517863]
+layout_mode = 0
+offset_left = 116.0
+offset_top = 100.0
+offset_right = 658.0
+offset_bottom = 275.0
+text = "Between"
+label_settings = ExtResource("4_57ux2")
+
+[node name="Label2" type="Label" parent="UI" unique_id=401745451]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -524.0
+offset_top = 94.0
+offset_right = -146.0
+offset_bottom = 269.0
+grow_horizontal = 0
+text = "Floors"
+label_settings = ExtResource("4_57ux2")
+
+[node name="Label3" type="Label" parent="UI" unique_id=702789188]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -113.0
+offset_top = -299.0
+offset_right = 114.0
+offset_bottom = -124.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "The"
+label_settings = ExtResource("4_57ux2")
+
+[node name="Button" type="Button" parent="UI" unique_id=799194919]
+layout_mode = 0
+offset_left = 876.0
+offset_top = 412.0
+offset_right = 1066.0
+offset_bottom = 594.0
+flat = true
+
+[connection signal="pressed" from="UI/Button" to="." method="_on_button_pressed"]

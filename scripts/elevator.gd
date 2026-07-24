@@ -24,9 +24,8 @@ func _ready():
 	
 	animation_player.seek(0,true)
 	animation_player.stop()
-	
+	LoadingScreen.fade_out.bind().call_deferred()
 
-		
 func interact():
 	if is_door_open == false:
 		creepy_music.playing = false

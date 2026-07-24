@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cdl3qj3ulybx4"
+path="res://.godot/imported/Elevator Normal.mp3-d215326e0dca8d79b1a57b1713fde22e.mp3str"
+
+[deps]
+
+source_file="res://audio/Elevator Normal.mp3"
+dest_files=["res://.godot/imported/Elevator Normal.mp3-d215326e0dca8d79b1a57b1713fde22e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

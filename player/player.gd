@@ -7,6 +7,7 @@ extends CharacterBody3D
 @onready var interactable_raycast: RayCast3D = $head/interactable_raycast
 @onready var interact_label: Label = $UI/interact_label
 @onready var animation_player: AnimationPlayer = $character_model/AnimationPlayer
+@onready var walking_audio: AudioStreamPlayer = $walking_audio
 
 @onready var sprint_timer: Timer = $timers/sprint_timer
 @onready var camera_3d = $head/Camera3D
@@ -14,7 +15,8 @@ extends CharacterBody3D
 
 
 
-@export var current_speed = 5.0
+@export var current_speed = 3.5
+
 var can_sprint:bool = true
 var was_on_floor := false
 
@@ -23,7 +25,8 @@ var was_on_floor := false
 @export var recoil_force = 20.0
 @export var gravity = 15.0
 
-@export var walking_speed = 5.0
+@export var walking_speed = 3.5
+
 @export var sprinting_speed = 8.0
 @export var crouching_speed = 3.0
 @export var mouse_sensi = 0.25
@@ -33,6 +36,7 @@ var was_on_floor := false
 @export var sprint_jumping = 8.5
 
 func _ready():
+	rotation.y = GameState.player_rotation_y
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	#if interact_label.visible == true:
 		#interact_label.visible =  false
@@ -45,7 +49,7 @@ func _input(event):
 func _physics_process(delta):
 	apply_gravity(delta)
 	
-	crouchingANDsprinting(delta)
+	#crouchingANDsprinting(delta)
 	interaction()
 	#Jumping()
 	walking(delta)
@@ -62,6 +66,8 @@ func walking(delta):
 	var input_dir = Input.get_vector("left", "right", "forward", "backward")
 	direction = lerp(direction , transform.basis * Vector3(input_dir.x, 0, input_dir.y).normalized(),delta*lerp_a)
 	if direction.length() > 0.1:
+		if not walking_audio.playing:
+			walking_audio.play()
 		#if input_dir.y > 0.1:
 			## moving backward -> play Walk animation reversed
 			#animation_player.play("Walk", -1, -1.0, true)
@@ -71,6 +77,8 @@ func walking(delta):
 		velocity.x = direction.x * current_speed
 		velocity.z = direction.z * current_speed
 	else:
+		if walking_audio.playing:
+			walking_audio.stop()
 		#if animation_player.animation_finished:
 			#animation_player.play("Idle")
 		velocity.x = move_toward(velocity.x, 0, current_speed)

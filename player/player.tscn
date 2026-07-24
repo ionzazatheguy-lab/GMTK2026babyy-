@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://d1nbyfcnxrq4b" path="res://player/player.gd" id="1_oul6g"]
 [ext_resource type="FontFile" uid="uid://d2djpehc23nmp" path="res://fonts/GveretLevin-Regular.ttf" id="2_g1dw6"]
 [ext_resource type="Shader" uid="uid://nfimcaj1ylkb" path="res://player/dithering.gdshader" id="2_rkbax"]
+[ext_resource type="AudioStream" uid="uid://dxkoov6fuo3ol" path="res://audio/freesoundsxx-walking-on-concrete-ver-2-268513.mp3" id="4_yw30f"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_38ls3"]
 radius = 0.3095703
@@ -22,6 +23,7 @@ height = 1.8146973
 [node name="player" type="CharacterBody3D" unique_id=7932435]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 script = ExtResource("1_oul6g")
+walking_speed = 1.0
 
 [node name="standin_Collision" type="CollisionShape3D" parent="." unique_id=1764339055]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.91259766, 0)
@@ -66,7 +68,7 @@ offset_right = 20.0
 offset_bottom = 11.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_font_sizes/font_size = 24
 text = "+"
 horizontal_alignment = 1
@@ -84,6 +86,7 @@ offset_right = -19.0
 offset_bottom = 11.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
 theme_override_fonts/font = ExtResource("2_g1dw6")
 theme_override_font_sizes/font_size = 27
 text = "E"
@@ -105,6 +108,10 @@ grow_vertical = 2
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1977009609]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.90734863, 0)
 mesh = SubResource("CapsuleMesh_fajfx")
+
+[node name="walking_audio" type="AudioStreamPlayer" parent="." unique_id=1075411812]
+stream = ExtResource("4_yw30f")
+volume_db = -15.533
 
 [connection signal="timeout" from="timers/sprint_timer" to="." method="_on_sprint_timer_timeout"]
 [connection signal="timeout" from="timers/cooldown_timer" to="." method="_on_cooldown_timer_timeout"]

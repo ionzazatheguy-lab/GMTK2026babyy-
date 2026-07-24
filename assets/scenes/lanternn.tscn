@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://cnpn1pgn8ou3t"]
+
+[ext_resource type="PackedScene" uid="uid://lavpuqj7cal0" path="res://assets/lantern/Lanternn.glb" id="1_ayj5m"]
+[ext_resource type="Script" uid="uid://dwmh6k1sbo1wr" path="res://scripts/lanternn.gd" id="2_uskph"]
+[ext_resource type="FontFile" uid="uid://d0o8gyni1jl1b" path="res://assets/fonts/DSEG7ClassicMini-Bold.ttf" id="3_np533"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nurha"]
+size = Vector3(0.2, 0.3, 0.2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_884qs"]
+font_size = 96
+outline_size = 30
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Lanternn" type="StaticBody3D" unique_id=552295388]
+collision_layer = 2
+script = ExtResource("2_uskph")
+
+[node name="Lanternn" parent="." unique_id=1943039084 instance=ExtResource("1_ayj5m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.59700286)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1086056366]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14817874, -0.020721905)
+shape = SubResource("BoxShape3D_nurha")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1284733824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.004873848, 0.13849351, -0.004945755)
+light_color = Color(0.72132045, 0.25593826, 0, 1)
+light_bake_mode = 1
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1313298836]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.047902636, 0.057468846)
+pixel_size = 0.0002
+modulate = Color(1, 0, 0, 1)
+text = "33"
+font = ExtResource("3_np533")
+font_size = 96
+outline_size = 5
+
+[node name="KeybindTip" type="Label" parent="." unique_id=969179151]
+visible = false
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -182.0
+offset_top = -193.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "L"
+label_settings = SubResource("LabelSettings_884qs")
+horizontal_alignment = 1
+vertical_alignment = 1

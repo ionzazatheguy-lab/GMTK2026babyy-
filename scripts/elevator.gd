@@ -16,18 +16,17 @@ extends StaticBody3D
 var is_door_open = false
 
 func _ready():
-	button_collision.disabled = true
+	
 	creepy_music.play()
 	animation_player.play("open_door")
 	animation_player.seek(0,true)
 	animation_player.stop()
 	
-func _process(delta: float) -> void:
-	if not creepy_music.playing:
-		button_collision.disabled = false
+
 		
 func interact():
 	if is_door_open == false:
+		creepy_music.playing = false
 		animation_player.play("open_door")
 		audio_stream_player.play()
 		timer.start()

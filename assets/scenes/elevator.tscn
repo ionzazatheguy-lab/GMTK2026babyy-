@@ -4619,4 +4619,9 @@ stream = ExtResource("36_rwyhu")
 stream = ExtResource("37_6m56x")
 volume_db = 3.0
 
+[node name="creepy_timer" type="Timer" parent="." unique_id=893642350]
+wait_time = 10.0
+one_shot = true
+
 [connection signal="timeout" from="Timer" to="button" method="_on_timer_timeout"]
+[connection signal="timeout" from="creepy_timer" to="button" method="_on_creepy_timer_timeout"]

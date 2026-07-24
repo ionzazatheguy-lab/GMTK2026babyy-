@@ -6,7 +6,7 @@ extends StaticBody3D
 @onready var player: CharacterBody3D = $"../../player"
 
 
-var second_floor = "res://testing.tscn"
+var second_floor = "res://floors/second_floor.tscn"
 var current
 func interact():
 	current = get_tree().current_scene.name

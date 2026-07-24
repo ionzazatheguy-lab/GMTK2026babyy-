@@ -1,7 +1,0 @@
-[gd_scene format=3 uid="uid://cffhlch3k0bla"]
-
-[ext_resource type="PackedScene" uid="uid://c111gcyorwys7" path="res://floors/first_floor.tscn" id="1_qrja6"]
-
-[node name="Node3D" type="Node3D" unique_id=1997714476]
-
-[node name="first_floor" parent="." unique_id=1726690826 instance=ExtResource("1_qrja6")]

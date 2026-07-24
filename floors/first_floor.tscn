@@ -13,12 +13,12 @@
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 
-[sub_resource type="Sky" id="Sky_so6qk"]
+[sub_resource type="Sky" id="Sky_xxttf"]
 sky_material = SubResource("ProceduralSkyMaterial_qa67i")
 
 [sub_resource type="Environment" id="Environment_4s8jp"]
 background_mode = 1
-sky = SubResource("Sky_so6qk")
+sky = SubResource("Sky_xxttf")
 glow_enabled = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_7gwu6"]

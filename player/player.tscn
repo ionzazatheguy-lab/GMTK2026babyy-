@@ -111,7 +111,7 @@ mesh = SubResource("CapsuleMesh_fajfx")
 
 [node name="walking_audio" type="AudioStreamPlayer" parent="." unique_id=1075411812]
 stream = ExtResource("4_yw30f")
-volume_db = -15.533
+volume_db = -3.0
 
 [connection signal="timeout" from="timers/sprint_timer" to="." method="_on_sprint_timer_timeout"]
 [connection signal="timeout" from="timers/cooldown_timer" to="." method="_on_cooldown_timer_timeout"]

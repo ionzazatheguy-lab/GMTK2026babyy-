@@ -4204,6 +4204,12 @@ size = Vector3(1.8984375, 2.3461914, 0.0037841797)
 [sub_resource type="BoxShape3D" id="BoxShape3D_fajfx"]
 size = Vector3(1.9040527, 2.2823486, 0.05328369)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6m56x"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dfwoe"]
+size = Vector3(1.947113, 0.772583, 2.5283203)
+
 [node name="elevator" type="AnimatableBody3D" unique_id=196052050]
 
 [node name="OmniLight3D" type="SpotLight3D" parent="." unique_id=129387319]
@@ -4623,6 +4629,11 @@ volume_db = 3.0
 [node name="creepy_timer" type="Timer" parent="." unique_id=893642350]
 wait_time = 10.0
 one_shot = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=566764087]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.08210796, 1.2655513, 0.4733214)
+material_override = SubResource("StandardMaterial3D_6m56x")
+mesh = SubResource("BoxMesh_dfwoe")
 
 [connection signal="timeout" from="Timer" to="button" method="_on_timer_timeout"]
 [connection signal="timeout" from="creepy_timer" to="button" method="_on_creepy_timer_timeout"]

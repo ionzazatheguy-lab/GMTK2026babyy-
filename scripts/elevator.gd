@@ -10,6 +10,8 @@ extends StaticBody3D
 @onready var marker_3d: Marker3D = $"../Marker3D"
 @onready var audio_stream_player: AudioStreamPlayer = $"../AudioStreamPlayer"
 @onready var creepy_music: AudioStreamPlayer = $"../creepy_music"
+@onready var mesh_instance_3d: MeshInstance3D = $"../MeshInstance3D"
+
 
 
 
@@ -19,6 +21,7 @@ func _ready():
 	
 	creepy_music.play()
 	animation_player.play("open_door")
+	
 	animation_player.seek(0,true)
 	animation_player.stop()
 	
@@ -28,6 +31,7 @@ func interact():
 	if is_door_open == false:
 		creepy_music.playing = false
 		animation_player.play("open_door")
+		mesh_instance_3d.queue_free()
 		audio_stream_player.play()
 		timer.start()
 		

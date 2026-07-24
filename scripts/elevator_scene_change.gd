@@ -6,6 +6,7 @@ extends StaticBody3D
 @onready var player: CharacterBody3D = $"../../player"
 
 
+
 var second_floor = "res://floors/second_floor.tscn"
 var current
 func interact():

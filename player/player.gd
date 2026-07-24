@@ -8,6 +8,7 @@ extends CharacterBody3D
 @onready var interact_label: Label = $UI/interact_label
 @onready var animation_player: AnimationPlayer = $character_model/AnimationPlayer
 @onready var walking_audio: AudioStreamPlayer = $walking_audio
+@onready var hold_point: Marker3D = $head/hold_point
 
 @onready var sprint_timer: Timer = $timers/sprint_timer
 @onready var camera_3d = $head/Camera3D
@@ -160,13 +161,13 @@ func interaction():
 		interact_label.visible = true
 		if Input.is_action_just_pressed("interact"):
 			var interacted_obj = interactable_raycast.get_collider()
-			var returnal = interacted_obj.interact()
+			var returnal = await interacted_obj.interact()
 			if returnal and returnal == "lantern":
-				interacted_obj.reparent(self, false)
-				
+				interacted_obj.reparent(hold_point, false)
+				interacted_obj.position = Vector3.ZERO
+				interacted_obj.rotation = Vector3.ZERO
 	else:
-		if interact_label.visible == true:
-			interact_label.visible = false
+		interact_label.visible = false
 
 func _on_sprint_timer_timeout() -> void:
 	can_sprint = false

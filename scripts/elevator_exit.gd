@@ -22,4 +22,5 @@ func open_door():
 
 
 func _on_timer_timeout() -> void:
+	
 	collision_shape_3d_2.disabled = true

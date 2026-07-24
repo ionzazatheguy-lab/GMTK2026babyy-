@@ -17,7 +17,9 @@ collision_layer = 2
 script = ExtResource("2_uskph")
 
 [node name="Lanternn" parent="." unique_id=1943039084 instance=ExtResource("1_ayj5m")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.59700286)
+
+[node name="Lanternnn" parent="Lanternn" index="0" unique_id=632968370]
+transform = Transform3D(0.8784843, 0, 0, 0, 0.81896836, 0, 0, 0, 1, 0, 0.051771715, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1086056366]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14817874, -0.020721905)
@@ -25,14 +27,14 @@ shape = SubResource("BoxShape3D_nurha")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1284733824]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.004873848, 0.13849351, -0.004945755)
-light_color = Color(0.72132045, 0.25593826, 0, 1)
+light_color = Color(0.9999998, 0.42974493, 0.19138452, 1)
 light_bake_mode = 1
 
 [node name="Label3D" type="Label3D" parent="." unique_id=1313298836]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.047902636, 0.057468846)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035672635, 0.06521968)
 pixel_size = 0.0002
 modulate = Color(1, 0, 0, 1)
-text = "33"
+text = "33f"
 font = ExtResource("3_np533")
 font_size = 96
 outline_size = 5
@@ -52,3 +54,5 @@ text = "L"
 label_settings = SubResource("LabelSettings_884qs")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[editable path="Lanternn"]

@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://1jv1fn6ocqrb" path="res://assets/scenes/key_card.tscn" id="6_a5l0a"]
 [ext_resource type="PackedScene" uid="uid://x1vcv1fng7g" path="res://assets/scenes/elevator_exit.tscn" id="7_mo0t6"]
 [ext_resource type="PackedScene" uid="uid://cq1worjg1atky" path="res://assets/scenes/table.tscn" id="8_dvkn3"]
+[ext_resource type="FontFile" uid="uid://fc8hv3yeaojg" path="res://fonts/HelpMe-Yz7Lq.ttf" id="9_ry6d0"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_qa67i"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -220,3 +221,17 @@ transform = Transform3D(1, 0, 0, 0, 0.9998818, 0.015376806, 0, -0.015376806, 0.9
 
 [node name="table" parent="." unique_id=511392909 instance=ExtResource("8_dvkn3")]
 transform = Transform3D(-6.556708e-08, 0, 1.5, 0, 1.5, 0, -1.5, 0, -6.556708e-08, -4, 0, 1)
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1991156765]
+transform = Transform3D(0.6335417, 0.7737085, 3.3819873e-08, 0, -4.371139e-08, 1, 0.7737085, -0.6335417, -2.7692987e-08, -4.0156975, 1.1432227, 0.5254907)
+modulate = Color(1, 0, 0, 1)
+text = "floor - 4 "
+font = ExtResource("9_ry6d0")
+
+[node name="Label3D2" type="Label3D" parent="." unique_id=2133648491]
+transform = Transform3D(0.067605585, 0.99771214, 4.361138e-08, 0, -4.371139e-08, 1, 0.99771214, -0.067605585, -2.955133e-09, -3.997827, 1.1432227, 1.4984217)
+modulate = Color(1, 0, 0, 1)
+text = "<- key to elevator"
+font = ExtResource("9_ry6d0")
+font_size = 14
+outline_size = 7

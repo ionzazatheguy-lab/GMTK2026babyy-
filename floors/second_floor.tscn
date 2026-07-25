@@ -728,20 +728,17 @@ parameters/looping = true
 wait_time = 5.0
 one_shot = true
 
-[node name="Decal" type="Decal" parent="." unique_id=960072601]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.703894, 0.7390147, -16.615911)
-size = Vector3(0.89331055, 0.34765625, 0.5961914)
-texture_albedo = ExtResource("12_665e4")
+[node name="Decal" type="Sprite3D" parent="." unique_id=1590936279]
+transform = Transform3D(0.022200776, 0.044800956, -1.958312e-09, 0, -2.1855695e-09, -0.05, -0.044800956, 0.022200776, -9.704267e-10, -18.556814, 0.7512838, -16.615911)
+texture = ExtResource("12_665e4")
 
-[node name="Decal2" type="Decal" parent="." unique_id=173632298]
-transform = Transform3D(0.13197061, 0, -0.9912536, 0, 1, 0, 0.9912536, 0, 0.13197061, -0.047658317, 0.0077227503, -9.173296)
-size = Vector3(0.8166504, 0.34765625, 0.5961914)
-texture_albedo = ExtResource("13_bt8af")
+[node name="Decal2" type="Sprite3D" parent="." unique_id=1825471786]
+transform = Transform3D(0.013225633, -0.099121556, 4.332741e-09, 0, -4.371139e-09, -0.1, 0.099121556, 0.013225633, -5.781108e-10, -0.047658317, 0.0077227503, -9.173296)
+texture = ExtResource("13_bt8af")
 
-[node name="Decal3" type="Decal" parent="." unique_id=1697986640]
-transform = Transform3D(0.59753007, 0, -0.8018465, 0, 1, 0, 0.8018465, 0, 0.59753007, -0.13790381, 0.0077227503, -9.851145)
-size = Vector3(0.8166504, 0.34765625, 0.5961914)
-texture_albedo = ExtResource("13_bt8af")
+[node name="Decal4" type="Sprite3D" parent="." unique_id=1861999639]
+transform = Transform3D(0.0922595, -0.038577005, 1.6862542e-09, -4.6986866e-17, -4.371138e-09, -0.099999994, 0.038577005, 0.0922595, -4.03279e-09, -0.047658317, 0.0077227503, -9.851237)
+texture = ExtResource("13_bt8af")
 
 [node name="key_card" parent="." unique_id=1120081754 instance=ExtResource("15_yvmf1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.54332, 0.7704819, -17.035635)

@@ -28,6 +28,7 @@
 [ext_resource type="AudioStream" uid="uid://cgggdqioio8rj" path="res://audio/man_scream.mp3" id="26_d3aib"]
 [ext_resource type="AudioStream" uid="uid://dx5l7vuy8grpe" path="res://audio/breakcoresque v2.mp3" id="27_d3aib"]
 [ext_resource type="PackedScene" uid="uid://ceay3622bdy6k" path="res://assets/scenes/vase.tscn" id="27_nuh1n"]
+[ext_resource type="FontFile" uid="uid://fc8hv3yeaojg" path="res://fonts/HelpMe-Yz7Lq.ttf" id="29_opgug"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ikkkp"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -265,7 +266,7 @@ tracks/0/path = NodePath("monster:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 3.0333333, 5.8, 7.9333334, 10.6, 12.7, 15.1, 17.638332, 19.728333),
+"times": PackedFloat32Array(0, 3.0333333, 5.8, 7.9333334, 10.6, 12.7, 15.1, 17, 19.033333),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
 "values": [Vector3(4.0075207, 0.027058762, 0.5202818), Vector3(13.197697, 0.027058762, 0.5202818), Vector3(23.405676, 0.027058762, 0.5202818), Vector3(24.932383, 0.027058762, 0.5202818), Vector3(32.835335, 0.027058762, 0.5202818), Vector3(35.52964, 0.027058762, 0.5202818), Vector3(36.9771, 0.027058762, 0.5202818), Vector3(42.39521, 0.027058762, 0.5202818), Vector3(53.96835, 0.027058762, 0.5202818)]
@@ -861,17 +862,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.478521, 0.0005002022, -0.7
 [node name="Node3D2" parent="." unique_id=1996629490 instance=ExtResource("21_307em")]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 21.429602, 0.5665573, 0.8392539)
 
-[node name="Node3D" type="Node3D" parent="Node3D2" unique_id=2126464301]
-script = ExtResource("12_008uv")
-
 [node name="fridge" parent="." unique_id=918345763 instance=ExtResource("14_qlqh3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.699398, 0.00049996376, -0.033910826)
 
 [node name="Node3D3" parent="." unique_id=1159718289 instance=ExtResource("21_307em")]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 43.442326, 0.5665573, 1.006473)
-
-[node name="Node3D" type="Node3D" parent="Node3D3" unique_id=1800377166]
-script = ExtResource("12_008uv")
 
 [node name="fridge2" parent="." unique_id=2139506776 instance=ExtResource("14_qlqh3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.712124, 0.00049996376, -0.033910826)
@@ -911,6 +906,12 @@ transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 37.27042, 0.000499852, 1.1287
 
 [node name="vase4" parent="." unique_id=1591166280 instance=ExtResource("27_nuh1n")]
 transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 37.27042, 0.000499852, -0.48029065)
+
+[node name="Label3D" type="Label3D" parent="." unique_id=129601664]
+transform = Transform3D(-0.88150364, -0.47217727, -2.0639524e-08, 0, -4.371139e-08, 1, -0.47217727, 0.88150364, 3.853175e-08, -0.22620822, 0.7683623, -1.3470905)
+modulate = Color(1, 0, 0, 1)
+text = "floor - 1"
+font = ExtResource("29_opgug")
 
 [connection signal="body_entered" from="elevator_exited" to="." method="_on_elevator_exited_body_entered"]
 [connection signal="body_entered" from="ritual_room" to="." method="_on_ritual_room_body_entered"]

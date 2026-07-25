@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://1jv1fn6ocqrb" path="res://assets/scenes/key_card.tscn" id="8_88jka"]
 [ext_resource type="PackedScene" uid="uid://x1vcv1fng7g" path="res://assets/scenes/elevator_exit.tscn" id="9_n6pxv"]
 [ext_resource type="AudioStream" uid="uid://d0ok0sujvo8vj" path="res://audio/543618__hydranos__i-can-see-you.wav" id="10_23vgi"]
+[ext_resource type="FontFile" uid="uid://fc8hv3yeaojg" path="res://fonts/HelpMe-Yz7Lq.ttf" id="10_n6pxv"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0u84e"]
 sky_top_color = Color(0, 0, 0, 1)
@@ -107,6 +108,12 @@ volume_db = -4.0
 pitch_scale = 0.7
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1721951387]
+
+[node name="Label3D" type="Label3D" parent="." unique_id=152195782]
+transform = Transform3D(-0.8750619, -0.48401102, -2.1156794e-08, 0, -4.371139e-08, 1, -0.48401102, 0.8750619, 3.825017e-08, -0.0341713, 0.9816506, -0.6985014)
+modulate = Color(1, 0, 0, 1)
+text = "floor - 3"
+font = ExtResource("10_n6pxv")
 
 [connection signal="screen_entered" from="test/VisibleOnScreenEnabler3D" to="." method="_on_visible_on_screen_enabler_3d_screen_entered"]
 [connection signal="tree_exited" from="key_card" to="." method="_on_key_card_tree_exited"]

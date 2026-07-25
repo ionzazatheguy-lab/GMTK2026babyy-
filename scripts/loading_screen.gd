@@ -10,5 +10,5 @@ func fade_in(with_color = Color(0,0,0,1)):
 	
 func fade_out():
 	self.create_tween().tween_property(background, "color", Color(0,0,0,0), 1.0)
-	await get_tree().create_timer(1).timeout
+	await get_tree().create_timer(0.5).timeout
 	self.hide()

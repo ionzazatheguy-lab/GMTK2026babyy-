@@ -22,6 +22,7 @@ height = 1.8146973
 
 [node name="player" type="CharacterBody3D" unique_id=7932435]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+collision_layer = 5
 script = ExtResource("1_oul6g")
 walking_speed = 1.0
 
@@ -93,6 +94,17 @@ theme_override_colors/font_color = Color(0, 1, 1, 1)
 theme_override_fonts/font = ExtResource("2_g1dw6")
 theme_override_font_sizes/font_size = 27
 text = "E"
+
+[node name="Label" type="Label" parent="UI" unique_id=719460505]
+visible = false
+offset_left = 809.0
+offset_top = 594.0
+offset_right = 1137.0
+offset_bottom = 639.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_g1dw6")
+theme_override_font_sizes/font_size = 32
+text = "this door needs a key"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=424950635]
 

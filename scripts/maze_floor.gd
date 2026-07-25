@@ -15,7 +15,7 @@ var secondary_rand_positions = []
 
 @onready var behind_player_audio = $player/AudioStreamPlayer3D
 @onready var general_audio = $AudioStreamPlayer
-var running = preload("res://audio/542064__alexmurphy53__running-on-concrete-indoors2.wav")
+var running = preload("res://audio/whisper-floor_MS7zKkhF.mp3")
 var whisper_timer = 30
 
 var meshlib = load("res://assets/maze_mesh_lib.tres")

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://ceay3622bdy6k"]
+
+[ext_resource type="PackedScene" uid="uid://bv6ecxahly7c0" path="res://assets/props/vase.glb" id="1_dgq24"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7rrh3"]
+size = Vector3(0.30415463, 0.28852668, 0.37825015)
+
+[node name="vase" unique_id=365990658 instance=ExtResource("1_dgq24")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Vase" parent_id_path=PackedInt32Array(1395450999) index="0" unique_id=1526755134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.028073937, 0.14426333, -0.0136324465)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Vase/StaticBody3D" index="0" unique_id=96023249]
+shape = SubResource("BoxShape3D_7rrh3")

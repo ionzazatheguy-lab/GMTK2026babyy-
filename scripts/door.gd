@@ -9,7 +9,7 @@ var am_open = false
 @onready var open_audio: AudioStreamPlayer3D = $"../../open_audio"
 @onready var close_audio: AudioStreamPlayer3D = $"../../close_audio"
 
-
+var has_key:bool = false
 func _ready() -> void:
 	animation_player.play("door_open")
 	animation_player.seek(0,true)
@@ -29,12 +29,14 @@ func interact():
 	else:
 		for i in GameState.keys:
 			if i == key_name:
+				has_key = true
 				if not am_open:
 					open_door()
 				else:
 					close_door()
 				am_open = not am_open
-				
+		if has_key == false:
+			return "no key"
 	
 func open_door():
 	if key_name != "":

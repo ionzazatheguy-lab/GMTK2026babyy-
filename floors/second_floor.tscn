@@ -255,7 +255,7 @@ size = Vector3(3.6026611, 1, 1.6616211)
 [sub_resource type="BoxShape3D" id="BoxShape3D_13rdk"]
 size = Vector3(1, 1, 18.72731)
 
-[node name="SecondFloor" type="Node3D" unique_id=1765167765]
+[node name="second_floor" type="Node3D" unique_id=1765167765]
 script = ExtResource("1_wti3h")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1491662021]
@@ -801,4 +801,6 @@ transform = Transform3D(-0.02, 3.0199159e-09, 0, -3.0199159e-09, -0.02, 0, 0, 0,
 [connection signal="body_entered" from="to_elevator" to="." method="_on_to_elevator_body_entered"]
 
 [editable path="Door"]
+[editable path="Door/key_model"]
 [editable path="floor2/Door"]
+[editable path="floor2/Door/key_model"]

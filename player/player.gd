@@ -9,6 +9,7 @@ extends CharacterBody3D
 @onready var animation_player: AnimationPlayer = $character_model/AnimationPlayer
 @onready var walking_audio: AudioStreamPlayer = $walking_audio
 @onready var hold_point: Marker3D = $head/hold_point
+@onready var has_key: Label = $UI/Label
 
 @onready var sprint_timer: Timer = $timers/sprint_timer
 @onready var camera_3d = $head/Camera3D
@@ -20,6 +21,7 @@ extends CharacterBody3D
 
 var can_sprint:bool = true
 var was_on_floor := false
+var controls_disabled: bool = false
 
 @export var direction = Vector3.ZERO
 @export var current_jump_velocity = 6
@@ -50,17 +52,21 @@ func _ready():
 		#interact_label.visible =  false
 		
 func _input(event):
+	if controls_disabled:
+		return
 	camera_movement(event)
 	
 
 
 func _physics_process(delta):
 	apply_gravity(delta)
-	
-	#crouchingANDsprinting(delta)
-	interaction()
-	#Jumping()
-	walking(delta)
+
+	if controls_disabled:
+		velocity.x = move_toward(velocity.x, 0, current_speed)
+		velocity.z = move_toward(velocity.z, 0, current_speed)
+	else:
+		interaction()
+		walking(delta)
 
 	move_and_slide()
 
@@ -168,13 +174,17 @@ func interaction():
 		interact_label.visible = true
 		if Input.is_action_just_pressed("interact"):
 			var interacted_obj = interactable_raycast.get_collider()
+			if interacted_obj == null or not is_instance_valid(interacted_obj):
+				return
 			var returnal = await interacted_obj.interact()
+			if returnal and returnal == "no key":
+				has_key.visible = true
 			if returnal and returnal == "lantern":
 				interacted_obj.reparent(hold_point, false)
 				interacted_obj.position = Vector3.ZERO
 				interacted_obj.rotation = Vector3.ZERO
-				
 	else:
+		has_key.visible = false
 		interact_label.visible = false
 
 func _on_sprint_timer_timeout() -> void:
@@ -210,3 +220,46 @@ func shake_camera(amount: float, decay: float = 6.0, max_offset: Vector3 = Vecto
 	camera_3d.position = cam_rest_pos
 	camera_3d.rotation = cam_rest_rot
 	shake_active = false
+
+func jumpscare_look_back(target: Node3D, look_duration: float = 1.2, turn_time: float = 0.3) -> void:
+	controls_disabled = true
+
+	var start_body_yaw = rotation.y
+	var start_head_pitch = head.rotation.x
+
+	var to_target = target.global_position - head.global_position
+	var flat_dir = Vector3(to_target.x, 0.0, to_target.z)
+	if flat_dir.length() < 0.001:
+		flat_dir = -transform.basis.z
+	flat_dir = flat_dir.normalized()
+
+	var target_body_yaw = atan2(-flat_dir.x, -flat_dir.z)
+	# shortest turn direction, not the long way around
+	target_body_yaw = start_body_yaw + wrapf(target_body_yaw - start_body_yaw, -PI, PI)
+
+	var horizontal_dist = Vector2(to_target.x, to_target.z).length()
+	var target_head_pitch = clamp(atan2(to_target.y, horizontal_dist), deg_to_rad(-65), deg_to_rad(89))
+
+	var tween_in = create_tween()
+	tween_in.set_parallel(true)
+	tween_in.tween_property(self, "rotation:y", target_body_yaw, turn_time)
+	tween_in.tween_property(head, "rotation:x", target_head_pitch, turn_time)
+	await tween_in.finished
+
+	await get_tree().create_timer(look_duration).timeout
+
+	var tween_out = create_tween()
+	tween_out.set_parallel(true)
+	tween_out.tween_property(self, "rotation:y", start_body_yaw, turn_time)
+	tween_out.tween_property(head, "rotation:x", start_head_pitch, turn_time)
+	await tween_out.finished
+
+	controls_disabled = false
+
+
+
+	
+func jumpscare_move_head_to(marker: Marker3D, look_target: Node3D) -> void:
+	var tween := create_tween()
+	tween.tween_property(head, "global_position", marker.global_position, 0.15)
+	tween.tween_callback(func(): head.look_at(look_target.global_position + Vector3(0, 1.6, 0), Vector3.UP))

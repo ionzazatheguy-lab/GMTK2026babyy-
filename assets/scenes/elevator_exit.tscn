@@ -4209,6 +4209,8 @@ size = Vector3(0.48254395, 0.64453125, 0.20947266)
 [sub_resource type="BoxShape3D" id="BoxShape3D_7gwu6"]
 size = Vector3(0.022705078, 2.3388672, 1.7233276)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_13rdk"]
+
 [node name="elevator_exit" type="AnimatableBody3D" unique_id=196052050]
 script = ExtResource("1_x2wci")
 
@@ -4634,5 +4636,12 @@ font = ExtResource("39_sm5h5")
 font_size = 30
 outline_size = 5
 
+[node name="Area3D" type="Area3D" parent="." unique_id=1259446980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7181821, -0.81377995)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=733024706]
+shape = SubResource("BoxShape3D_13rdk")
+
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="timeout" from="Timer2" to="StaticBody3D" method="_on_timer_2_timeout"]
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

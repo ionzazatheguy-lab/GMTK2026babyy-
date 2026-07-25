@@ -1,0 +1,11 @@
+Model Information:
+* title:	Monster Walk Animation
+* source:	https://sketchfab.com/3d-models/monster-walk-animation-21b171545e13408dacc5e8169e32aab6
+* author:	ryleyforwood (https://sketchfab.com/ryleyforwood)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Monster Walk Animation" (https://sketchfab.com/3d-models/monster-walk-animation-21b171545e13408dacc5e8169e32aab6) by ryleyforwood (https://sketchfab.com/ryleyforwood) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://cwail4sx638mt" path="res://player/player.tscn" id="4_0u84e"]
 [ext_resource type="PackedScene" uid="uid://cq1worjg1atky" path="res://assets/scenes/table.tscn" id="5_884qs"]
 [ext_resource type="PackedScene" uid="uid://cnpn1pgn8ou3t" path="res://assets/scenes/lanternn.tscn" id="6_884qs"]
-[ext_resource type="Script" uid="uid://c0d2hrmedvrcm" path="res://dummy/test.gd" id="7_uhgjm"]
 [ext_resource type="PackedScene" uid="uid://1jv1fn6ocqrb" path="res://assets/scenes/key_card.tscn" id="8_88jka"]
 [ext_resource type="PackedScene" uid="uid://x1vcv1fng7g" path="res://assets/scenes/elevator_exit.tscn" id="9_n6pxv"]
 [ext_resource type="AudioStream" uid="uid://d0ok0sujvo8vj" path="res://audio/543618__hydranos__i-can-see-you.wav" id="10_23vgi"]
@@ -39,7 +38,7 @@ albedo_color = Color(1, 0.7137255, 0, 1)
 material = SubResource("StandardMaterial3D_nurha")
 size = Vector3(0.5, 0.5, 0.5)
 
-[node name="MazeFloor" type="Node3D" unique_id=798326346]
+[node name="maze_floor" type="Node3D" unique_id=798326346]
 script = ExtResource("1_n5gac")
 
 [node name="GridMap" type="GridMap" parent="." unique_id=1062728638]
@@ -61,10 +60,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.20469818, -0.68339896)
 
 [node name="Lanternn" parent="." unique_id=552295388 instance=ExtResource("6_884qs")]
 transform = Transform3D(-2, 0, -1.7484555e-07, 0, 2, 0, 1.7484555e-07, 0, -2, 0.024911314, 0.93635225, -0.6643139)
-default_fuel = 30
+default_fuel = 35
 
 [node name="test" type="Node3D" parent="." unique_id=352411190]
-script = ExtResource("7_uhgjm")
 
 [node name="VisibleOnScreenEnabler3D" type="VisibleOnScreenNotifier3D" parent="test" unique_id=901115647]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.982464, 1.5249399, -14.599307)
@@ -95,7 +93,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99932194, -0.017426074, -1
 
 [node name="player" parent="." unique_id=7932435 instance=ExtResource("4_0u84e")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -3)
-current_speed = 10.0
+current_speed = 4.0
 
 [node name="playerlight" type="OmniLight3D" parent="player" unique_id=1129597334]
 light_energy = 0.1

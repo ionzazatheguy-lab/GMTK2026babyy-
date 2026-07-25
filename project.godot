@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="gtmk2026"
-run/main_scene="uid://c111gcyorwys7"
+run/main_scene="uid://bql17wrc1evpd"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

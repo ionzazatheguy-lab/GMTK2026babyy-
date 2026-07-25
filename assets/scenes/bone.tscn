@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://df5tyd6btl28v"]
+
+[ext_resource type="PackedScene" uid="uid://dah4sul6pipd5" path="res://assets/bone/BoneUntitled.glb" id="1_h6ah3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mpxng"]
+size = Vector3(0.26937944, 0.039221827, 0.13535891)
+
+[node name="BoneUntitled" unique_id=1921783700 instance=ExtResource("1_h6ah3")]
+
+[node name="Bone" parent="." index="0" unique_id=320255373]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Bone" index="0" unique_id=455331880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.060954064, 0.012738207, 0.047890846)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bone/StaticBody3D" index="0" unique_id=25032212]
+shape = SubResource("BoxShape3D_mpxng")

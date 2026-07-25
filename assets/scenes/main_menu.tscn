@@ -17,7 +17,7 @@ ground_curve = 0.12996042
 sky_material = SubResource("ProceduralSkyMaterial_xmmar")
 
 [sub_resource type="Environment" id="Environment_cvfqa"]
-background_mode = 2
+background_mode = 1
 sky = SubResource("Sky_obrqb")
 
 [sub_resource type="SystemFont" id="SystemFont_f2xsc"]
@@ -53,12 +53,14 @@ parameters/looping = true
 
 [node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=288978018]
 transform = Transform3D(0.67099196, 0, -0.7414646, 0, 1, 0, 0.7414646, 0, 0.67099196, -2.2986503, 0.9094596, -2.5519629)
+light_color = Color(1, 1, 0.8509804, 1)
 light_energy = 16.0
 spot_range = 4.701
 spot_angle = 40.6
 
 [node name="SpotLight3D2" type="SpotLight3D" parent="." unique_id=1330836916]
 transform = Transform3D(0.6147937, 0, 0.788688, 0, 1, 0, -0.788688, 0, 0.6147937, 2.1370034, 0.9094596, -2.5519629)
+light_color = Color(1, 1, 0.8509804, 1)
 light_energy = 16.0
 spot_range = 4.701
 spot_angle = 40.6

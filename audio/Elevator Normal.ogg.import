@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://byiibhlvlhwem"
+path="res://.godot/imported/Elevator Normal.ogg-2f39c01602192935309d4801b30ec307.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/Elevator Normal.ogg"
+dest_files=["res://.godot/imported/Elevator Normal.ogg-2f39c01602192935309d4801b30ec307.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

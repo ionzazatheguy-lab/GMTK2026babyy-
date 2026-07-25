@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bunepr6ha1jpi"]
 
 [ext_resource type="PackedScene" uid="uid://dwb21xhwptlde" path="res://assets/monster_walk_animation/scene.gltf" id="1_033cn"]
-[ext_resource type="AudioStream" uid="uid://u7vdao41q5l5" path="res://audio/monster_scream.mp3" id="2_0bye7"]
-[ext_resource type="AudioStream" uid="uid://cgggdqioio8rj" path="res://audio/man_scream.mp3" id="3_vfc7p"]
+[ext_resource type="AudioStream" uid="uid://u7vdao41q5l5" path="res://audio/monster_scream.ogg" id="2_0bye7"]
+[ext_resource type="AudioStream" uid="uid://cgggdqioio8rj" path="res://audio/man_scream.ogg" id="3_vfc7p"]
 
 [node name="Sketchfab_Scene" unique_id=1153243709 instance=ExtResource("1_033cn")]
 

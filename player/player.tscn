@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://d1nbyfcnxrq4b" path="res://player/player.gd" id="1_oul6g"]
 [ext_resource type="FontFile" uid="uid://d2djpehc23nmp" path="res://fonts/GveretLevin-Regular.ttf" id="2_g1dw6"]
 [ext_resource type="Shader" uid="uid://nfimcaj1ylkb" path="res://player/dithering.gdshader" id="2_rkbax"]
-[ext_resource type="AudioStream" uid="uid://dxkoov6fuo3ol" path="res://audio/freesoundsxx-walking-on-concrete-ver-2-268513.mp3" id="4_yw30f"]
+[ext_resource type="AudioStream" uid="uid://dxkoov6fuo3ol" path="res://audio/freesoundsxx-walking-on-concrete-ver-2-268513.ogg" id="4_yw30f"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_38ls3"]
 radius = 0.3095703

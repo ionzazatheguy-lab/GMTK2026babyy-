@@ -36,8 +36,8 @@
 [ext_resource type="Animation" uid="uid://pnf3cqbphwmf" path="res://assets/elevator/ELV_Door_LAction.res" id="34_yo27u"]
 [ext_resource type="Animation" uid="uid://d2u0y7hj81rvx" path="res://assets/elevator/ELV_Door_RAction.res" id="35_wd1du"]
 [ext_resource type="Script" uid="uid://mryntxxf4dp5" path="res://scripts/elevator_scene_change.gd" id="36_5xbp7"]
-[ext_resource type="AudioStream" uid="uid://ctcpk2uwlr38w" path="res://audio/elevator_door_open1.ogg" id="37_ouk8n"]
-[ext_resource type="AudioStream" uid="uid://bmx16u3dvkm5b" path="res://audio/elevator_door_open2.ogg" id="38_dfwoe"]
+[ext_resource type="AudioStream" path="res://audio/elevator_door_open1.ogg" id="37_ouk8n"]
+[ext_resource type="AudioStream" path="res://audio/elevator_door_open2.ogg" id="38_dfwoe"]
 [ext_resource type="FontFile" uid="uid://d2djpehc23nmp" path="res://fonts/GveretLevin-Regular.ttf" id="39_sm5h5"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4388y"]

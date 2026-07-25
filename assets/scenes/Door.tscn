@@ -8,8 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://bxcsc5ku8fcho" path="res://assets/door/doorwithdoorframe (1)_plane_divided_DefaultMaterial_Roughness.png" id="6_nu227"]
 [ext_resource type="Texture2D" uid="uid://cb0crmj7dg7ci" path="res://assets/door/doorwithdoorframe (1)_plane_divided_DefaultMaterial_Normal.jpg" id="7_3637g"]
 [ext_resource type="PackedScene" uid="uid://b1abchred20ob" path="res://assets/key_hole/Keyhole.glb" id="8_dbu0m"]
-[ext_resource type="AudioStream" uid="uid://ukr7g8ad3tmg" path="res://audio/door_open.ogg" id="8_qd2jq"]
-[ext_resource type="AudioStream" uid="uid://c5fggbv7qt0td" path="res://audio/door_close.ogg" id="9_dbu0m"]
+[ext_resource type="AudioStream" path="res://audio/door_open.ogg" id="8_qd2jq"]
+[ext_resource type="AudioStream" path="res://audio/door_close.ogg" id="9_dbu0m"]
 [ext_resource type="PackedScene" uid="uid://b63lu4u0xfyxb" path="res://assets/key/key_model.glb" id="11_nu227"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_amhto"]

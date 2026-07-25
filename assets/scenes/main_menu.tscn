@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dxfo28fjem5j3" path="res://assets/scenes/elevator.tscn" id="1_uu6ob"]
 [ext_resource type="Script" uid="uid://crsarkbvf7xvm" path="res://scripts/main_menu.gd" id="1_v1ppo"]
-[ext_resource type="AudioStream" uid="uid://cdl3qj3ulybx4" path="res://audio/Elevator Normal.ogg" id="3_obrqb"]
+[ext_resource type="AudioStream" path="res://audio/Elevator Normal.ogg" id="3_obrqb"]
 [ext_resource type="LabelSettings" uid="uid://1rm31awo16ct" path="res://assets/fonts/title_label_settings.tres" id="4_57ux2"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xmmar"]

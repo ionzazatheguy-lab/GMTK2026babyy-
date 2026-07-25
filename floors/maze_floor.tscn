@@ -35,9 +35,9 @@ material = SubResource("StandardMaterial3D_uhgjm")
 no_depth_test = true
 albedo_color = Color(1, 0.7137255, 0, 1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_cvfqa"]
+[sub_resource type="PrismMesh" id="PrismMesh_nurha"]
 material = SubResource("StandardMaterial3D_nurha")
-size = Vector3(0.5, 0.5, 0.5)
+size = Vector3(0.75, 1, 0.75)
 
 [node name="maze_floor" type="Node3D" unique_id=798326346]
 script = ExtResource("1_n5gac")
@@ -80,9 +80,8 @@ transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -1.1766223, 0.6112441, 
 transform = Transform3D(0.4013979, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -1.1847088, 0.00095534325, -11.382251)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="table2" unique_id=480902706]
-transform = Transform3D(2.0375268, 0, 0, 0, 0.9999998, 0, 0, 0, 0.9999998, -0.0034227371, 1.8204395, 0)
-visible = false
-mesh = SubResource("BoxMesh_cvfqa")
+transform = Transform3D(2.037527, 0, 0, 0, -0.9999975, -8.7422556e-08, 0, 8.7422556e-08, -0.9999975, -0.0034227371, 1.9537399, 0)
+mesh = SubResource("PrismMesh_nurha")
 
 [node name="Timer" type="Timer" parent="table2" unique_id=1536766716]
 wait_time = 40.0
@@ -94,7 +93,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99932194, -0.017426074, -1
 
 [node name="player" parent="." unique_id=7932435 instance=ExtResource("4_0u84e")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -3)
-current_speed = 4.0
 
 [node name="playerlight" type="OmniLight3D" parent="player" unique_id=1129597334]
 light_energy = 0.1
@@ -104,7 +102,7 @@ omni_attenuation = 3.105
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="player" unique_id=987779799]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1341527, 1.1191111)
 stream = ExtResource("10_23vgi")
-volume_db = -4.0
+volume_db = -20.0
 pitch_scale = 0.7
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1721951387]
@@ -114,6 +112,9 @@ transform = Transform3D(-0.8750619, -0.48401102, -2.1156794e-08, 0, -4.371139e-0
 modulate = Color(1, 0, 0, 1)
 text = "floor - 3"
 font = ExtResource("10_n6pxv")
+
+[node name="StreamPlayerTimer" type="Timer" parent="." unique_id=2138847459]
+one_shot = true
 
 [connection signal="screen_entered" from="test/VisibleOnScreenEnabler3D" to="." method="_on_visible_on_screen_enabler_3d_screen_entered"]
 [connection signal="tree_exited" from="key_card" to="." method="_on_key_card_tree_exited"]

@@ -15,8 +15,12 @@ var secondary_rand_positions = []
 
 @onready var behind_player_audio = $player/AudioStreamPlayer3D
 @onready var general_audio = $AudioStreamPlayer
-var running = preload("res://audio/whisper-floor_MS7zKkhF.ogg")
-var whisper_timer = 30
+var whispering = preload("res://audio/whisper-floor_MS7zKkhF.ogg")
+var running = preload("res://audio/542064__alexmurphy53__running-on-concrete-indoors2.wav")
+# bool is enough
+var active_sound_cue = false
+
+var whisper_timer = 40
 
 var meshlib = load("res://assets/maze_mesh_lib.tres")
 var width = 11
@@ -141,7 +145,7 @@ func spawn_entities(offset):
 
 	ok_list.shuffle()
 	secondary_rand_positions.shuffle()
-	for i in clamp(5, 0, secondary_rand_positions.size()):
+	for i in clamp(8, 0, secondary_rand_positions.size()):
 		var elem = secondary_rand_positions[i]
 		#maze_grid_map.set_cell_item(Vector3i(elem.x - offset, 0, elem.y), 2)
 		var area3d = Area3D.new()
@@ -154,12 +158,22 @@ func spawn_entities(offset):
 		area3d.global_position = Vector3((elem.x - offset) * 2 + 1, 0, elem.y * 2 + 1)
 	pass
 
+@onready var audio_timer = $StreamPlayerTimer
+
 func _on_body_enter_area3d(body: Node3D, myself: Area3D):
 	if body != player: return
-	myself.queue_free()
-	print("trickery time")
-	general_audio.stream = running
+	if audio_timer.time_left > 0: await audio_timer.timeout
+	myself.monitoring = false
+	
+	if general_audio.playing:
+		# suspend until other done
+		await general_audio.finished
+		audio_timer.wait_time = (randf_range(1,5))
+		await audio_timer.timeout
+	general_audio.stream = running if active_sound_cue else whispering
+	active_sound_cue = not active_sound_cue
 	general_audio.play()
+	myself.queue_free()
 	pass
 
 func initialize_floor():
@@ -214,9 +228,6 @@ func _on_visible_on_screen_enabler_3d_screen_entered() -> void:
 		var collider = true_visible_raycast.get_collider()
 		if collider == player:
 			var normalized = (player.global_position - shadow.global_position).normalized()
-			print(player.global_position)
-			print(shadow.global_position)
-			print(normalized)
 			if normalized.x > normalized.z: normalized = Vector3(1,0,0)
 			elif normalized.z > normalized.x: normalized = Vector3(0,0,1)
 

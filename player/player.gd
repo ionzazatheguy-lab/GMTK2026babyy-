@@ -17,7 +17,7 @@ extends CharacterBody3D
 
 
 
-@export var current_speed = 3.5
+@export var current_speed = 2.5
 
 var can_sprint:bool = true
 var was_on_floor := false
@@ -43,17 +43,24 @@ var cam_rest_pos: Vector3
 var cam_rest_rot: Vector3
 var shake_active: bool = false
 
+var mouse_captured = false
+
 func _ready():
 	rotation.y = GameState.player_rotation_y
-	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	cam_rest_pos = camera_3d.position
 	cam_rest_rot = camera_3d.rotation
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	#if interact_label.visible == true:
 		#interact_label.visible =  false
 		
 func _input(event):
 	if controls_disabled:
 		return
+	# this is important for web
+	if not mouse_captured and event is InputEventMouseButton and event.pressed:
+		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+		mouse_captured = true
+	
 	camera_movement(event)
 	
 

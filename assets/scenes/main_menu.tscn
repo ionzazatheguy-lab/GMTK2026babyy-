@@ -2,8 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://dxfo28fjem5j3" path="res://assets/scenes/elevator.tscn" id="1_uu6ob"]
 [ext_resource type="Script" uid="uid://crsarkbvf7xvm" path="res://scripts/main_menu.gd" id="1_v1ppo"]
-[ext_resource type="AudioStream" path="res://audio/Elevator Normal.ogg" id="3_obrqb"]
+[ext_resource type="AudioStream" uid="uid://byiibhlvlhwem" path="res://audio/Elevator Normal.ogg" id="3_obrqb"]
 [ext_resource type="LabelSettings" uid="uid://1rm31awo16ct" path="res://assets/fonts/title_label_settings.tres" id="4_57ux2"]
+[ext_resource type="Texture2D" uid="uid://chudrqopsh36" path="res://assets/headphones-svgrepo-com-2.svg" id="5_f2xsc"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xmmar"]
 sky_top_color = Color(0, 0, 0, 1)
@@ -29,6 +30,14 @@ font = SubResource("SystemFont_f2xsc")
 font_size = 130
 font_color = Color(0, 0, 0, 1)
 outline_size = 10
+
+[sub_resource type="SystemFont" id="SystemFont_v71do"]
+font_names = PackedStringArray("Verdana")
+
+[sub_resource type="LabelSettings" id="LabelSettings_xmmar"]
+line_spacing = 1.0
+font = SubResource("SystemFont_v71do")
+font_size = 100
 
 [node name="MainMenu" type="Node3D" unique_id=1914803323]
 script = ExtResource("1_v1ppo")
@@ -79,42 +88,42 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Label" type="Label" parent="UI" unique_id=1472517863]
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(600, 500)
 layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 104.0
-offset_top = -193.0
-offset_right = 665.0
-offset_bottom = -34.0
-grow_vertical = 2
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.325
+anchor_right = 0.05
+anchor_bottom = 0.35
+offset_right = 2289.0
+offset_bottom = 159.0
 text = "Between"
 label_settings = ExtResource("4_57ux2")
 
 [node name="Label2" type="Label" parent="UI" unique_id=401745451]
 layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -564.0
-offset_top = 362.0
-offset_right = -173.0
-offset_bottom = 521.0
+anchors_preset = -1
+anchor_left = 0.7
+anchor_top = 0.325
+anchor_right = 0.70000005
+anchor_bottom = 0.325
+offset_top = -2.0
+offset_right = 390.99988
+offset_bottom = 159.0
 grow_horizontal = 0
 text = "Floors"
 label_settings = ExtResource("4_57ux2")
 
 [node name="Label3" type="Label" parent="UI" unique_id=702789188]
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -109.0
-offset_top = -524.0
-offset_right = 131.0
-offset_bottom = -363.0
+anchors_preset = -1
+anchor_left = 0.44
+anchor_top = 0.5
+anchor_right = 0.45
+anchor_bottom = 0.5
+offset_right = 220.80005
+offset_bottom = 159.0
 grow_horizontal = 2
 grow_vertical = 0
 text = "The"
@@ -140,14 +149,67 @@ grow_vertical = 2
 
 [node name="ColorRect2" type="ColorRect" parent="UI" unique_id=942231403]
 layout_mode = 1
-anchors_preset = 4
+anchors_preset = -1
 anchor_top = 0.5
+anchor_right = 0.39100003
 anchor_bottom = 0.5
-offset_left = 750.0
+offset_left = 770.0
 offset_top = -20.0
-offset_right = 1170.0
+offset_right = 419.2799
 offset_bottom = 20.0
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
+
+[node name="Information" type="Control" parent="." unique_id=213587648]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Information" unique_id=222643026]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="hint_1" type="Label" parent="Information" unique_id=1528051440]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2
+anchor_top = 0.1
+anchor_right = 0.8
+anchor_bottom = 0.9
+offset_top = 476.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Best experienced with headphones"
+label_settings = SubResource("LabelSettings_xmmar")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Information" unique_id=578441705]
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(350, 350)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.4
+anchor_right = 0.5
+anchor_bottom = 0.4
+offset_left = -150.0
+offset_top = -150.0
+offset_right = 150.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_f2xsc")
 
 [connection signal="pressed" from="UI/Button" to="." method="_on_button_pressed"]

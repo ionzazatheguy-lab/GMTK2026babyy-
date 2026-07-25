@@ -94,6 +94,7 @@ func _on_chase_scene_body_entered(body: Node3D) -> void:
 		monster_scream_2.play()
 		player.jumpscare_look_back(jump_scare)
 		walk_timer.start()
+		player.current_speed = 3.5
 		chase_scene_started = true
 		
 func _setup_fade_overlay() -> void:

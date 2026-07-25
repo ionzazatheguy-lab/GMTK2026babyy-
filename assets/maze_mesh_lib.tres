@@ -1,12 +1,26 @@
-[gd_resource type="MeshLibrary" format=3 uid="uid://2c404akjva7x"]
+[gd_resource type="MeshLibrary" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/Stone_07-256x256.png" id="1_md0nn"]
+[ext_resource type="Texture2D" path="res://assets/textures/Brick_12-256x256.png" id="2_1enrd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_boeaj"]
+albedo_color = Color(0.6686285, 0.6686285, 0.6686285, 1)
+albedo_texture = ExtResource("1_md0nn")
+metallic = 0.2
+metallic_specular = 0.0
 
 [sub_resource type="BoxMesh" id="BoxMesh_nurha"]
+material = SubResource("StandardMaterial3D_boeaj")
 size = Vector3(2, 0.2, 2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cvfqa"]
 size = Vector3(2, 0.2, 2)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5gng2"]
+albedo_texture = ExtResource("2_1enrd")
+
 [sub_resource type="BoxMesh" id="BoxMesh_gd8f7"]
+material = SubResource("StandardMaterial3D_5gng2")
 size = Vector3(2, 3, 2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_u8vqi"]

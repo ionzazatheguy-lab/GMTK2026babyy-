@@ -1,17 +1,30 @@
 [gd_scene format=3 uid="uid://bkoalqfvgjgdu"]
 
 [ext_resource type="Script" uid="uid://c20qg0geyg84l" path="res://scripts/maze_mesh_lib.gd" id="1_qvfcw"]
+[ext_resource type="Texture2D" uid="uid://dev72q8jwygpx" path="res://assets/textures/Stone_07-256x256.png" id="2_gd8f7"]
+[ext_resource type="Texture2D" uid="uid://dly81qyt7f2b1" path="res://assets/textures/Brick_12-256x256.png" id="3_fl3rk"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cvfqa"]
 size = Vector3(2, 0.2, 2)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_boeaj"]
+albedo_color = Color(0.6686285, 0.6686285, 0.6686285, 1)
+albedo_texture = ExtResource("2_gd8f7")
+metallic = 0.2
+metallic_specular = 0.0
+
 [sub_resource type="BoxMesh" id="BoxMesh_nurha"]
+material = SubResource("StandardMaterial3D_boeaj")
 size = Vector3(2, 0.2, 2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_u8vqi"]
 size = Vector3(2, 3, 2)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5gng2"]
+albedo_texture = ExtResource("3_fl3rk")
+
 [sub_resource type="BoxMesh" id="BoxMesh_gd8f7"]
+material = SubResource("StandardMaterial3D_5gng2")
 size = Vector3(2, 3, 2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qvfcw"]

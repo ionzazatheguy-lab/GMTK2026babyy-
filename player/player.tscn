@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://d1nbyfcnxrq4b" path="res://player/player.gd" id="1_oul6g"]
 [ext_resource type="FontFile" uid="uid://d2djpehc23nmp" path="res://fonts/GveretLevin-Regular.ttf" id="2_g1dw6"]
 [ext_resource type="Shader" uid="uid://nfimcaj1ylkb" path="res://player/dithering.gdshader" id="2_rkbax"]
-[ext_resource type="AudioStream" path="res://audio/freesoundsxx-walking-on-concrete-ver-2-268513.ogg" id="4_yw30f"]
+[ext_resource type="AudioStream" uid="uid://bskrbvhqrdsow" path="res://audio/freesoundsxx-walking-on-concrete-ver-2-268513.ogg" id="4_yw30f"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_38ls3"]
 radius = 0.3095703
@@ -127,6 +127,50 @@ mesh = SubResource("CapsuleMesh_fajfx")
 [node name="walking_audio" type="AudioStreamPlayer" parent="." unique_id=1075411812]
 stream = ExtResource("4_yw30f")
 volume_db = -3.0
+
+[node name="sensi" type="CanvasLayer" parent="." unique_id=612773705]
+
+[node name="mouse_slider" type="HSlider" parent="sensi" unique_id=2131270949]
+custom_minimum_size = Vector2(400, 40)
+offset_left = 762.0
+offset_top = 405.0
+offset_right = 1162.0
+offset_bottom = 445.0
+ticks_position = 1
+
+[node name="sound_slider" type="HSlider" parent="sensi" unique_id=1192357714]
+custom_minimum_size = Vector2(400, 40)
+offset_left = 762.0
+offset_top = 657.0
+offset_right = 1162.0
+offset_bottom = 697.0
+ticks_position = 1
+
+[node name="mouse_label" type="Label" parent="sensi" unique_id=2018535134]
+offset_left = 767.0
+offset_top = 348.0
+offset_right = 1035.0
+offset_bottom = 393.0
+theme_override_font_sizes/font_size = 32
+text = "Mouse sensitivity"
+
+[node name="sound_label" type="Label" parent="sensi" unique_id=1527209329]
+offset_left = 767.0
+offset_top = 576.0
+offset_right = 1035.0
+offset_bottom = 621.0
+theme_override_font_sizes/font_size = 32
+text = "Mouse sensitivity"
+
+[node name="Button" type="Button" parent="sensi" unique_id=869224694]
+offset_left = 804.0
+offset_top = 781.0
+offset_right = 1096.0
+offset_bottom = 834.0
+theme_override_colors/font_color = Color(0, 0.8745098, 0.8745098, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 0.23921569, 1)
+theme_override_font_sizes/font_size = 32
+text = "exit to main menu"
 
 [connection signal="timeout" from="timers/sprint_timer" to="." method="_on_sprint_timer_timeout"]
 [connection signal="timeout" from="timers/cooldown_timer" to="." method="_on_cooldown_timer_timeout"]

@@ -10,11 +10,16 @@ extends CharacterBody3D
 @onready var walking_audio: AudioStreamPlayer = $walking_audio
 @onready var hold_point: Marker3D = $head/hold_point
 @onready var has_key: Label = $UI/Label
+@onready var main_menu_button: Button = $sensi/Button
 
 @onready var sprint_timer: Timer = $timers/sprint_timer
 @onready var camera_3d = $head/Camera3D
 @onready var cooldown_timer: Timer = $timers/cooldown_timer
 
+@onready var sound_slider: HSlider = $sensi/sound_slider
+@onready var mouse_slider: HSlider = $sensi/mouse_slider
+@onready var mouse_label: Label = $sensi/mouse_label
+@onready var sound_label: Label = $sensi/sound_label
 
 
 @export var current_speed = 2.5
@@ -32,7 +37,7 @@ var controls_disabled: bool = false
 
 @export var sprinting_speed = 8.0
 @export var crouching_speed = 3.0
-@export var mouse_sensi = 0.25
+
 @export var lerp_a = 10.0
 @export var crouch_depth = -0.5
 @export var normal_jump = 7
@@ -49,9 +54,22 @@ func _ready():
 	rotation.y = GameState.player_rotation_y
 	cam_rest_pos = camera_3d.position
 	cam_rest_rot = camera_3d.rotation
+	rotation.y = GameState.player_rotation_y
+	cam_rest_pos = camera_3d.position
+	cam_rest_rot = camera_3d.rotation
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-	#if interact_label.visible == true:
-		#interact_label.visible =  false
+	$sensi.visible = false
+
+	main_menu_button.pressed.connect(_on_main_menu_button_pressed)
+
+	sound_slider.min_value = 0.0
+	sound_slider.max_value = 2.0
+	sound_slider.step = 0.01
+	sound_slider.value = GameState.master_volume
+	mouse_slider.value_changed.connect(_on_mouse_slider_changed)
+	sound_slider.value_changed.connect(_on_sound_slider_changed)
+	_update_mouse_label(GameState.mouse_sensitivity)
+	_update_sound_label(GameState.master_volume)
 		
 func _input(event):
 	if controls_disabled:
@@ -168,12 +186,14 @@ func crouchingANDsprinting(delta):
 func camera_movement(event):
 	if event.is_action_pressed("ui_cancel"):  # Escape
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE 
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			$sensi.visible = true
 		else:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			$sensi.visible = false
 	if event is InputEventMouseMotion:
-		rotate_y(deg_to_rad(-event.relative.x * mouse_sensi))
-		head.rotate_x(deg_to_rad(-event.relative.y * mouse_sensi))
+		rotate_y(deg_to_rad(-event.relative.x * GameState.mouse_sensitivity))
+		head.rotate_x(deg_to_rad(-event.relative.y * GameState.mouse_sensitivity))
 		head.rotation.x = clamp(head.rotation.x ,deg_to_rad(-65),deg_to_rad(89))
 
 func interaction():
@@ -270,3 +290,22 @@ func jumpscare_move_head_to(marker: Marker3D, look_target: Node3D) -> void:
 	var tween := create_tween()
 	tween.tween_property(head, "global_position", marker.global_position, 0.15)
 	tween.tween_callback(func(): head.look_at(look_target.global_position + Vector3(0, 1.6, 0), Vector3.UP))
+
+
+func _on_mouse_slider_changed(value: float) -> void:
+	GameState.set_mouse_sensitivity(value)
+	_update_mouse_label(value)
+
+func _on_sound_slider_changed(value: float) -> void:
+	GameState.set_master_volume(value)
+	_update_sound_label(value)
+
+func _update_mouse_label(value: float) -> void:
+	mouse_label.text = "Mouse Sensitivity: %.2f" % value
+
+func _update_sound_label(value: float) -> void:
+	sound_label.text = "Volume: %d%%" % int(value * 100)
+
+func _on_main_menu_button_pressed() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	get_tree().change_scene_to_file("res://assets/scenes/main_menu.tscn")
